@@ -55,7 +55,7 @@ def test_DAG002_duplicate_output_names_in_a_job():
     specs = {"x/a@v1": mk_spec("x/a@v1", outputs=["v"])}
     dup = _steps("{id: one, uses: x/a@v1}", "{id: two, uses: x/a@v1}")
     (f,) = _only("DAG002", mk_graph(dup, specs))
-    assert f.severity is Severity.ERROR and "one, two" in f.message
+    assert f.severity is Severity.WARNING and "one, two" in f.message
     assert _only("DAG002", mk_graph(_steps("{id: one, uses: x/a@v1}"), specs)) == []
 
 
