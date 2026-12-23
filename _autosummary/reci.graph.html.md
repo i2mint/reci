@@ -92,7 +92,7 @@ The job ids *job_id* lists in its explicit `needs:`.
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]
 
-#### upstream_output_names(node, , other_jobs=True)
+#### upstream_output_names(node, `*`, other_jobs=True)
 
 Normalized output names *node* can be fed from.
 

@@ -85,7 +85,7 @@ Extract the last path segment of an action ref, normalized.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### reci.action_spec.action_spec_from_declaration(ref, , inputs=None, outputs=None)
+### reci.action_spec.action_spec_from_declaration(ref, `*`, inputs=None, outputs=None)
 
 Build an [`ActionSpec`](#reci.action_spec.ActionSpec) from inline recipe declarations.
 
@@ -125,7 +125,7 @@ Canonical form: lowercase, hyphens/spaces → underscores.
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 
-### reci.action_spec.parse_action_spec(ref, , action_yml_data)
+### reci.action_spec.parse_action_spec(ref, `*`, action_yml_data)
 
 Build an [`ActionSpec`](#reci.action_spec.ActionSpec) from a ref string and parsed action.yml data.
 

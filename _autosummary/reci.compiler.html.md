@@ -25,7 +25,7 @@ Bases: [`Exception`](https://docs.python.org/3/builtins/exceptions.html#Exceptio
 
 Raised when compilation fails.
 
-### reci.compiler.compile_recipe(recipe, action_specs, , config=None)
+### reci.compiler.compile_recipe(recipe, action_specs, `*`, config=None)
 
 Compile a recipe into a GitHub Actions workflow dict.
 

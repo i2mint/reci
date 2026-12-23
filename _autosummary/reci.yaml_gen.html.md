@@ -14,7 +14,7 @@ LiteralScalarString for multiline `run:` blocks.
 | [`load_yaml_string`](#reci.yaml_gen.load_yaml_string)(text)                  | Load YAML from a string and return a plain dict.                  |
 | [`scalar_source_text`](#reci.yaml_gen.scalar_source_text)(value)               | A YAML number as written in the source, not as Python renders it. |
 
-### reci.yaml_gen.dump_workflow(workflow, , stream=None)
+### reci.yaml_gen.dump_workflow(workflow, `*`, stream=None)
 
 Serialize a workflow dict to GitHub Actions YAML.
 

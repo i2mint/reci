@@ -12,7 +12,7 @@ Validation rule registry and runner.
 
 Decorator to register a validation rule function.
 
-### reci.validation.rules.run_all_rules(graph, config, , severity_overrides=None, disabled_rules=None)
+### reci.validation.rules.run_all_rules(graph, config, `*`, severity_overrides=None, disabled_rules=None)
 
 Run all registered rules and return a merged report.
 

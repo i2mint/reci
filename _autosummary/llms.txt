@@ -2,20 +2,19 @@
 
 > Compile declarative CI recipes into fully-wired GitHub Actions workflows with typed data-flow validation.
 
-
 ## Pages in this subsection
 
 - [reci](reci.html.md): reci — Compile declarative CI recipes into GitHub Actions workflows.
-- [reci.action_spec](reci.action_spec.html.md): Action contract model — parsed from &#96;action.yml&#96; metadata.
+- [reci.action_spec](reci.action_spec.html.md): Action contract model — parsed from action.yml metadata.
 - [reci.adapters](reci.adapters.html.md): Config adapter registry.
 - [reci.adapters.base](reci.adapters.base.html.md): ConfigAdapter protocol — interface for reading/writing CI config.
-- [reci.adapters.package_json](reci.adapters.package_json.html.md): PackageJsonAdapter — reads &#96;"ci"&#96; key from package.json.
-- [reci.adapters.pyproject](reci.adapters.pyproject.html.md): PyprojectTomlAdapter — reads &#96;&#91;tool.ci&#93;&#96; via tomlkit, round-trip preserving.
-- [reci.adapters.wads](reci.adapters.wads.html.md): WadsAdapter — reads &#96;&#91;tool.wads.ci&#93;&#96; for backward compatibility.
-- [reci.adapters.yaml_adapter](reci.adapters.yaml_adapter.html.md): YamlAdapter — reads &#96;.ci.yml&#96; via ruamel.yaml.
+- [reci.adapters.package_json](reci.adapters.package_json.html.md): PackageJsonAdapter — reads "ci" key from package.json.
+- [reci.adapters.pyproject](reci.adapters.pyproject.html.md): PyprojectTomlAdapter — reads &#91;tool.ci&#93; via tomlkit, round-trip preserving.
+- [reci.adapters.wads](reci.adapters.wads.html.md): WadsAdapter — reads &#91;tool.wads.ci&#93; for backward compatibility.
+- [reci.adapters.yaml_adapter](reci.adapters.yaml_adapter.html.md): YamlAdapter — reads .ci.yml via ruamel.yaml.
 - [reci.compiler](reci.compiler.html.md): Compiler — recipe + action specs + config → GitHub Actions workflow YAML.
 - [reci.config](reci.config.html.md): Config resolution — flat dict with scoped overrides.
-- [reci.graph](reci.graph.html.md): Recipe DAG — computational graph built on &#96;graphlib&#96;.
+- [reci.graph](reci.graph.html.md): Recipe DAG — computational graph built on graphlib.
 - [reci.recipe](reci.recipe.html.md): Recipe model — declarative CI pipeline description.
 - [reci.recipe_checks](reci.recipe_checks.html.md): Whole-recipe checks that need the recipe text and the config, not the step graph.
 - [reci.validation](reci.validation.html.md): Validation system — ESLint-style severity, ruff-style rule prefixes.
