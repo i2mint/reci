@@ -1,4 +1,4 @@
-> built 2026-12-23 16:35 UTC from 179be2e (main) · reci 0.0.39. Details: build_info.json
+> built 2026-12-23 17:14 UTC from 9e44f86 (main) · reci 0.0.40. Details: build_info.json
 
 # index.html.md
 
@@ -140,7 +140,7 @@ reci scaffold recipe.yml
 For each action input, the compiler resolves its value using this precedence:
 
 1. **Explicit `with:`** in the recipe — used verbatim
-2. **Upstream output match** — `${{ steps.<id>.outputs.<name> }}`
+2. **Upstream output match** — `${{ steps.<id>.outputs.<name> }}`; an output of another job (`${{ needs.<job>.outputs.<name> }}`) feeds only a required input or one that `bind:` names (`bind: {ref: ref}` to opt in), so across jobs an optional input that merely shares a name with an output (`ref` of `actions/checkout`) keeps its default
 3. **Config value** (scoped `action__key`, then shared `key`) — `${{ needs.setup.outputs.<key> }}`
 4. **Default from action.yml** — omitted (GitHub uses the default)
 5. **Required + no source** — validation error
@@ -621,7 +621,8 @@ Scan a recipe and return config keys needed by its actions.
 Returns `{key: required}` where *required* is True when the input
 has `required=True` and no default.  Inputs given by an explicit
 `with:` or fed by an upstream step output (`bind:` honoured) need no
-config key.  Keys the recipe references as `${{ config.X }}` are required.
+config key; another job’s output feeds only a required input or one `bind:`
+names, as the compiler wires it.  Keys the recipe references as `${{ config.X }}` are required.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`bool`](https://docs.python.org/3/builtins/functions.html#bool)]
@@ -1569,7 +1570,7 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 16:35 UTC** from commit 179be2e on branch main, for **reci 0.0.39** (from pyproject.toml).
+This documentation was built on **2026-12-23 17:14 UTC** from commit 9e44f86 on branch main, for **reci 0.0.40** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -1578,9 +1579,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 179be2edef7edcb73876ff4264d594a46c05479a |
+| Commit              | 9e44f86617b0f239162a0663664ce4ddef38324a |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.39                                   |
+| Tags at this commit | 0.0.40                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/reci           |
 
@@ -1589,15 +1590,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/reci                                                                   |
-| Run          | 51383049166                                                                   |
+| Run          | 51391276876                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 4a00df8b9a8d079f29a57318a61dfe519febe66e (in the history of the built commit) |
+| Event commit | 77a63456293d6b5f2d3b9526b52e40827e7d5772 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.28  |
+| epythet  | 0.2.31  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -1616,14 +1617,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.39, the same as the documented version.
+Latest release: 0.0.40, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/reci && cd reci
-git checkout 179be2edef7edcb73876ff4264d594a46c05479a
-pip install "epythet==0.2.28"
+git checkout 9e44f86617b0f239162a0663664ce4ddef38324a
+pip install "epythet==0.2.31"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

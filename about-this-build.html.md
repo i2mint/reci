@@ -1,6 +1,6 @@
 # About this build
 
-This documentation was built on **2026-12-23 16:35 UTC** from commit 179be2e on branch main, for **reci 0.0.39** (from pyproject.toml).
+This documentation was built on **2026-12-23 17:14 UTC** from commit 9e44f86 on branch main, for **reci 0.0.40** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9,9 +9,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 179be2edef7edcb73876ff4264d594a46c05479a |
+| Commit              | 9e44f86617b0f239162a0663664ce4ddef38324a |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.39                                   |
+| Tags at this commit | 0.0.40                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/reci           |
 
@@ -20,15 +20,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/reci                                                                   |
-| Run          | 51383049166                                                                   |
+| Run          | 51391276876                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 4a00df8b9a8d079f29a57318a61dfe519febe66e (in the history of the built commit) |
+| Event commit | 77a63456293d6b5f2d3b9526b52e40827e7d5772 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.28  |
+| epythet  | 0.2.31  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -47,14 +47,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.39, the same as the documented version.
+Latest release: 0.0.40, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/reci && cd reci
-git checkout 179be2edef7edcb73876ff4264d594a46c05479a
-pip install "epythet==0.2.28"
+git checkout 9e44f86617b0f239162a0663664ce4ddef38324a
+pip install "epythet==0.2.31"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

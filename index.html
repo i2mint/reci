@@ -257,7 +257,7 @@ and other tools, see the standard’s
 <p>For each action input, the compiler resolves its value using this precedence:</p>
 <ol class="arabic simple">
 <li><p><strong>Explicit <code class="docutils literal notranslate"><span class="pre">with:</span></code></strong> in the recipe — used verbatim</p></li>
-<li><p><strong>Upstream output match</strong> — <code class="docutils literal notranslate"><span class="pre">${{</span> <span class="pre">steps.&lt;id&gt;.outputs.&lt;name&gt;</span> <span class="pre">}}</span></code></p></li>
+<li><p><strong>Upstream output match</strong> — <code class="docutils literal notranslate"><span class="pre">${{</span> <span class="pre">steps.&lt;id&gt;.outputs.&lt;name&gt;</span> <span class="pre">}}</span></code>; an output of another job (<code class="docutils literal notranslate"><span class="pre">${{</span> <span class="pre">needs.&lt;job&gt;.outputs.&lt;name&gt;</span> <span class="pre">}}</span></code>) feeds only a required input or one that <code class="docutils literal notranslate"><span class="pre">bind:</span></code> names (<code class="docutils literal notranslate"><span class="pre">bind:</span> <span class="pre">{ref:</span> <span class="pre">ref}</span></code> to opt in), so across jobs an optional input that merely shares a name with an output (<code class="docutils literal notranslate"><span class="pre">ref</span></code> of <code class="docutils literal notranslate"><span class="pre">actions/checkout</span></code>) keeps its default</p></li>
 <li><p><strong>Config value</strong> (scoped <code class="docutils literal notranslate"><span class="pre">action__key</span></code>, then shared <code class="docutils literal notranslate"><span class="pre">key</span></code>) — <code class="docutils literal notranslate"><span class="pre">${{</span> <span class="pre">needs.setup.outputs.&lt;key&gt;</span> <span class="pre">}}</span></code></p></li>
 <li><p><strong>Default from action.yml</strong> — omitted (GitHub uses the default)</p></li>
 <li><p><strong>Required + no source</strong> — validation error</p></li>
@@ -431,7 +431,7 @@ and other tools, see the standard’s
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 16:35 UTC from <a href="https://github.com/i2mint/reci/commit/179be2edef7edcb73876ff4264d594a46c05479a">179be2e</a> (main) · reci 0.0.39 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 17:14 UTC from <a href="https://github.com/i2mint/reci/commit/9e44f86617b0f239162a0663664ce4ddef38324a">9e44f86</a> (main) · reci 0.0.40 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
@@ -460,7 +460,7 @@ and other tools, see the standard’s
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=e648f5b4"></script>
+<script src="_static/documentation_options.js?v=84bd753f"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>

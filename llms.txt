@@ -30,7 +30,7 @@
 - [reci.validation.rules.purity](_autosummary/reci.validation.rules.purity.html.md): Purity validation rules (PURE001–PURE002).
 - [reci.yaml_gen](_autosummary/reci.yaml_gen.html.md): YAML I/O wrapper using ruamel.yaml (YAML 1.2).
 - [For AI agents](ai-agents.html.md): reci ships artifacts for coding agents alongside its code. This page lists
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:35 UTC from commit 179be2e on branch main, for reci 0....
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 17:14 UTC from commit 9e44f86 on branch main, for reci 0....
 
 ## Optional
 

@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T16:35:37Z",
+  "built_at": "2026-12-23T17:14:44Z",
   "package": {
     "name": "reci",
-    "version": "0.0.39",
+    "version": "0.0.40",
     "display_name": "reci",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "179be2edef7edcb73876ff4264d594a46c05479a",
-    "short_commit": "179be2e",
+    "commit": "9e44f86617b0f239162a0663664ce4ddef38324a",
+    "short_commit": "9e44f86",
     "branch": "main",
     "tags": [
-      "0.0.39"
+      "0.0.40"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/reci",
-    "commit_url": "https://github.com/i2mint/reci/commit/179be2edef7edcb73876ff4264d594a46c05479a",
+    "commit_url": "https://github.com/i2mint/reci/commit/9e44f86617b0f239162a0663664ce4ddef38324a",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/reci",
-    "sha": "4a00df8b9a8d079f29a57318a61dfe519febe66e",
+    "sha": "77a63456293d6b5f2d3b9526b52e40827e7d5772",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51383049166",
-    "run_url": "https://github.com/i2mint/reci/actions/runs/51383049166",
+    "run_id": "51391276876",
+    "run_url": "https://github.com/i2mint/reci/actions/runs/51391276876",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.28",
+    "epythet": "0.2.31",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -62,11 +62,11 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.39",
+    "latest": "0.0.40",
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/reci && cd reci\ngit checkout 179be2edef7edcb73876ff4264d594a46c05479a\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/reci && cd reci\ngit checkout 9e44f86617b0f239162a0663664ce4ddef38324a\npip install \"epythet==0.2.31\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,
