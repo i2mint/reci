@@ -1,22 +1,22 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:13:49.344959Z
-commit_sha,77a63456293d6b5f2d3b9526b52e40827e7d5772
-commit_message,"Wire an input from another job only when it is required or named in bind (#73)
+timestamp,2026-12-23T17:13:55.208078Z
+commit_sha,dae3d10479396ddb7bf5834c5d5493d40d900373
+commit_message,"DAG002 docs: FLOW002 covers a reader in the same job; a reader in another job gets the last producer
 
-An optional input is wired to the output of another job only when `bind:` names it."
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,171
 metrics.umpyre_stats.num_classes,21
-metrics.umpyre_stats.total_lines,3912
-metrics.umpyre_stats.empty_lines,717
+metrics.umpyre_stats.total_lines,3918
+metrics.umpyre_stats.empty_lines,718
 metrics.umpyre_stats.comment_lines,161
-metrics.umpyre_stats.docs_lines,482
-metrics.umpyre_stats.function_lines,2867
-metrics.umpyre_stats.empty_lines_ratio,0.18328220858895705
-metrics.umpyre_stats.comment_lines_ratio,0.04115541922290389
-metrics.umpyre_stats.function_lines_ratio,0.7328732106339468
-metrics.umpyre_stats.mean_lines_per_function,16.76608187134503
+metrics.umpyre_stats.docs_lines,487
+metrics.umpyre_stats.function_lines,2873
+metrics.umpyre_stats.empty_lines_ratio,0.183256763654926
+metrics.umpyre_stats.comment_lines_ratio,0.04109239407861154
+metrics.umpyre_stats.function_lines_ratio,0.7332822868810618
+metrics.umpyre_stats.mean_lines_per_function,16.801169590643276
 metrics.umpyre_stats.files_analyzed,25
 metrics.umpyre_stats.pypi_version,0.0.39
 metrics.workflow_status.last_run_status,success
@@ -24,13 +24,13 @@ metrics.workflow_status.last_success_timestamp,2026-12-23T17:12:49Z
 metrics.workflow_status.recent_failure_count,0
 metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51390840715
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,3.403960396039604
-metrics.wily.maintainability_index,59.65039851923725
-metrics.wily.total_loc,7934
-metrics.wily.files_analyzed,41
+metrics.wily.cyclomatic_avg,3.4031620553359683
+metrics.wily.maintainability_index,60.50723702005681
+metrics.wily.total_loc,7959
+metrics.wily.files_analyzed,42
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.9907984733581543
+collection_duration_seconds,1.355548620223999
