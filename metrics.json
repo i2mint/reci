@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.1428840160369873,
+  "collection_duration_seconds": 1.2210712432861328,
   "commit_message": "DAG002 is a warning: steps of a job may share an output name (#74)\n\nDAG002 (steps of a job with an output of the same name) is a warning, so such a job compiles.",
   "commit_sha": "1cc648f8272e08eee771b447f11b8aba5a3e0df8",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T17:16:22.572518Z",
+  "timestamp": "2026-12-23T17:16:26.917167Z",
   "workflow_status": {}
 }

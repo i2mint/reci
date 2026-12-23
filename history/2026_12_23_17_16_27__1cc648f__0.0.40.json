@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 1.2210712432861328,
+  "commit_message": "DAG002 is a warning: steps of a job may share an output name (#74)\n\nDAG002 (steps of a job with an output of the same name) is a warning, so such a job compiles.",
+  "commit_sha": "1cc648f8272e08eee771b447f11b8aba5a3e0df8",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 161,
+      "comment_lines_ratio": 0.04109239407861154,
+      "docs_lines": 487,
+      "empty_lines": 718,
+      "empty_lines_ratio": 0.183256763654926,
+      "files_analyzed": 25,
+      "function_lines": 2873,
+      "function_lines_ratio": 0.7332822868810618,
+      "mean_lines_per_function": 16.801169590643276,
+      "num_classes": 21,
+      "num_functions": 171,
+      "pypi_version": "0.0.40",
+      "total_lines": 3918
+    },
+    "wily": {
+      "cyclomatic_avg": 3.4031620553359683,
+      "files_analyzed": 42,
+      "maintainability_index": 60.50723702005681,
+      "total_loc": 7959
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T17:15:29Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/51391746960",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T17:16:26.917167Z",
+  "workflow_status": {}
+}
