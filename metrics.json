@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 4.347546100616455,
-  "commit_message": "docs: the rule inventory names only registered rules, and a test keeps it so (#12) (#72)\n\nPlanned rules (FLOW003, CONF002, PURE003, ACT001, ACT003) are listed as planned in the README instead of advertised in docstrings.",
-  "commit_sha": "3ad00dbb6e160ccd61dc9c927927b5e7dcf00179",
+  "collection_duration_seconds": 3.460690975189209,
+  "commit_message": "Wire an input from another job only when it is required or named in bind\n\nAny optional input whose name matched another job's output was wired to it.\nactions/checkout has an input and an output both called ref, so two jobs that\ncheck out fed each other, which made a cycle and stopped the compile. An\noptional input now keeps its default unless bind: names it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "commit_sha": "6e8a1b83c07ec2271f6d5abe095772206cb7eaf9",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 15438,
-      "comment_lines_ratio": 0.05200571328473448,
-      "docs_lines": 22171,
-      "empty_lines": 35168,
-      "empty_lines_ratio": 0.11846980987158584,
-      "files_analyzed": 744,
-      "function_lines": 118523,
-      "function_lines_ratio": 0.39926630105237626,
-      "mean_lines_per_function": 14.719696969696969,
-      "num_classes": 1990,
-      "num_functions": 8052,
-      "pypi_version": "0.0.37",
-      "total_lines": 296852
+      "comment_lines": 15625,
+      "comment_lines_ratio": 0.052636543404514784,
+      "docs_lines": 22494,
+      "empty_lines": 35157,
+      "empty_lines_ratio": 0.11843474921424169,
+      "files_analyzed": 735,
+      "function_lines": 118314,
+      "function_lines_ratio": 0.3985689597671528,
+      "mean_lines_per_function": 14.75052985911981,
+      "num_classes": 1981,
+      "num_functions": 8021,
+      "pypi_version": "0.0.38",
+      "total_lines": 296847
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -34,14 +34,14 @@
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-11-23T21:34:06Z",
+      "last_success_timestamp": "2026-11-23T21:42:59Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/i2mint/reci/actions/runs/45270779052",
+      "run_url": "https://github.com/i2mint/reci/actions/runs/45272402607",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-11-23T21:41:41.528004Z",
+  "timestamp": "2026-12-23T15:54:27.390903Z",
   "workflow_status": {}
 }
