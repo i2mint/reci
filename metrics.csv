@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:13:43.973099Z
+timestamp,2026-12-23T17:13:49.344959Z
 commit_sha,77a63456293d6b5f2d3b9526b52e40827e7d5772
 commit_message,"Wire an input from another job only when it is required or named in bind (#73)
 
@@ -33,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.3054728507995605
+collection_duration_seconds,0.9907984733581543
