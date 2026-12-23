@@ -53,3 +53,23 @@ def test_config_keys_count_an_unbound_optional_input_as_not_fed():
         parse_recipe_string(recipe), {"x/setup@v1": setup}
     )
     assert keys == {"python_version": False}  # optional: offered, not required
+
+
+def test_a_required_key_shared_with_an_optional_step_in_another_job_is_scoped():
+    from reci.config import scaffold_placeholder_keys
+
+    specs = {
+        "x/req@v1": mk_spec("x/req@v1", inputs={"v": {"required": True}}),
+        "x/prod@v1": mk_spec("x/prod@v1", outputs=["v"]),
+        "x/opt@v1": mk_spec("x/opt@v1", inputs={"v": {"default": "d"}}),
+    }
+    recipe = (
+        "on: push\njobs:\n"
+        "  a:\n    steps:\n      - {id: r, uses: x/req@v1}\n"
+        "      - {id: p, uses: x/prod@v1}\n"
+        "  b:\n    steps: [{id: o, uses: x/opt@v1}]\n"
+    )
+    keys = scaffold_placeholder_keys(parse_recipe_string(recipe), specs, {})
+    assert keys == ["req__v"]  # unscoped, it would override x/opt's default
+    wf = _compile(recipe, specs)
+    assert not wf["jobs"]["b"]["steps"][0].get("with")
