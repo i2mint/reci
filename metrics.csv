@@ -1,39 +1,37 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:00:33.613470Z
-commit_sha,f683f42c45df71d8bab4c50ea2a04dbb7a332e67
-commit_message,Merge 7f87b55627b36a35f568aa7a281876dd2312fbbf into 02574758c6525d575fd853764cc50edddc104731
+timestamp,2026-12-23T16:03:14.169133Z
+commit_sha,4cccbfc3e3c150e2fa715caf80787b9bbeb4bca4
+commit_message,"DAG002 docs: FLOW002 covers a reader in the same job; a reader in another job gets the last producer
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,171
 metrics.umpyre_stats.num_classes,21
-metrics.umpyre_stats.total_lines,3906
-metrics.umpyre_stats.empty_lines,716
-metrics.umpyre_stats.comment_lines,161
-metrics.umpyre_stats.docs_lines,480
-metrics.umpyre_stats.function_lines,2861
-metrics.umpyre_stats.empty_lines_ratio,0.18330773169482847
-metrics.umpyre_stats.comment_lines_ratio,0.04121863799283154
-metrics.umpyre_stats.function_lines_ratio,0.732462877624168
-metrics.umpyre_stats.mean_lines_per_function,16.730994152046783
+metrics.umpyre_stats.total_lines,3898
+metrics.umpyre_stats.empty_lines,717
+metrics.umpyre_stats.comment_lines,156
+metrics.umpyre_stats.docs_lines,484
+metrics.umpyre_stats.function_lines,2853
+metrics.umpyre_stats.empty_lines_ratio,0.18394048229861468
+metrics.umpyre_stats.comment_lines_ratio,0.04002052334530529
+metrics.umpyre_stats.function_lines_ratio,0.7319138019497178
+metrics.umpyre_stats.mean_lines_per_function,16.68421052631579
 metrics.umpyre_stats.files_analyzed,25
 metrics.umpyre_stats.pypi_version,0.0.38
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T16:00:25Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T16:00:40Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51375594955
+metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51375608698
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,0.0
 metrics.wily.maintainability_index,0.0
 metrics.wily.total_loc,0
 metrics.wily.files_analyzed,0
-metrics.wily.error,"wily report failed: Usage: wily report [OPTIONS] FILE [METRICS]...
-Try 'wily report --help' for help.
-
-Error: Invalid value for '-f' / '--format': 'json' is not one of 'CONSOLE', 'HTML'.
-"
+metrics.wily.error,wily not installed
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.91978120803833
+collection_duration_seconds,0.6223106384277344
