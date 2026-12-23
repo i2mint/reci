@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 1.358349084854126,
+  "commit_message": "CONF003 counts ${{ config.key }} in the recipe as use\n\nA key the recipe writes itself (a with: value, a run:, an if:), as the README\nshows, was reported as not referenced; only action inputs without an explicit\nvalue counted.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "commit_sha": "b7a6702e2aa455594a468970da424134d9cda047",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 156,
+      "comment_lines_ratio": 0.04002052334530529,
+      "docs_lines": 481,
+      "empty_lines": 717,
+      "empty_lines_ratio": 0.18394048229861468,
+      "files_analyzed": 25,
+      "function_lines": 2853,
+      "function_lines_ratio": 0.7319138019497178,
+      "mean_lines_per_function": 16.68421052631579,
+      "num_classes": 21,
+      "num_functions": 171,
+      "pypi_version": "0.0.38",
+      "total_lines": 3898
+    },
+    "wily": {
+      "cyclomatic_avg": 3.4,
+      "files_analyzed": 40,
+      "maintainability_index": 59.617718992215885,
+      "total_loc": 7845
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T16:03:42Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/51376132521",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T16:27:26.064479Z",
+  "workflow_status": {}
+}

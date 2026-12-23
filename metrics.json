@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 1.0039544105529785,
-  "commit_message": "Merge b7a6702e2aa455594a468970da424134d9cda047 into 02574758c6525d575fd853764cc50edddc104731",
-  "commit_sha": "814ad6c5bfb49fdad37161653477efb396693dc2",
+  "collection_duration_seconds": 1.358349084854126,
+  "commit_message": "CONF003 counts ${{ config.key }} in the recipe as use\n\nA key the recipe writes itself (a with: value, a run:, an if:), as the README\nshows, was reported as not referenced; only action inputs without an explicit\nvalue counted.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "commit_sha": "b7a6702e2aa455594a468970da424134d9cda047",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:27:22.844799Z",
+  "timestamp": "2026-12-23T16:27:26.064479Z",
   "workflow_status": {}
 }
