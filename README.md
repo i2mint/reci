@@ -148,7 +148,7 @@ ESLint-style severity (`error`/`warning`/`info`) with ruff-style rule prefixes:
 | Rule | Category | What it catches |
 |------|----------|----------------|
 | DAG001 | Structure | Cycle detected |
-| DAG002 | Structure | Duplicate output name in a job |
+| DAG002 | Structure | Duplicate output name in a job (a warning: a step reading the name is reported by FLOW002) |
 | DAG004 | Structure | A step neither consumes nor produces any wired data (isolated node) |
 | DAG005 | Structure | Data flow between jobs makes their `needs` form a cycle |
 | DAG006 | Structure | `needs:` names a job that does not exist (`setup` exists only with config) |

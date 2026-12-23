@@ -120,7 +120,12 @@ def _dependency_path(
 
 @register_rule("DAG002")
 def check_duplicate_outputs(graph, config: dict[str, Any]) -> Iterable[Finding]:
-    """Flag duplicate output names within a job (at the job output level)."""
+    """Flag duplicate output names within a job (at the job output level).
+
+    A warning: common pairs share names (``actions/setup-python`` and ``actions/cache``
+    both output ``cache-hit``), and that is only a problem for a step reading the
+    name, which FLOW002 reports as ambiguous wiring.
+    """
     for job_id in graph.job_ids():
         output_sources: dict[str, list[str]] = {}
         for node in graph.job_nodes(job_id):
@@ -130,7 +135,7 @@ def check_duplicate_outputs(graph, config: dict[str, Any]) -> Iterable[Finding]:
             if len(sources) > 1:
                 yield Finding(
                     rule_id="DAG002",
-                    severity=Severity.ERROR,
+                    severity=Severity.WARNING,
                     message=(
                         f"Duplicate output '{name}' in job '{job_id}' "
                         f"from steps: {', '.join(sources)}"
