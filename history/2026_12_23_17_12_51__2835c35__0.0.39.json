@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 1.2430014610290527,
+  "commit_message": "DAG002 docs: FLOW002 covers a reader in the same job; a reader in another job gets the last producer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "commit_sha": "2835c35aa2f36f10791c76863d6a762e8f7b9233",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 156,
+      "comment_lines_ratio": 0.039959016393442626,
+      "docs_lines": 486,
+      "empty_lines": 718,
+      "empty_lines_ratio": 0.1839139344262295,
+      "files_analyzed": 25,
+      "function_lines": 2859,
+      "function_lines_ratio": 0.7323258196721312,
+      "mean_lines_per_function": 16.719298245614034,
+      "num_classes": 21,
+      "num_functions": 171,
+      "pypi_version": "0.0.39",
+      "total_lines": 3904
+    },
+    "wily": {
+      "cyclomatic_avg": 3.399201596806387,
+      "files_analyzed": 41,
+      "maintainability_index": 60.49625305469011,
+      "total_loc": 7870
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T17:12:00Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/51390830744",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T17:12:50.735947Z",
+  "workflow_status": {}
+}
