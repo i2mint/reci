@@ -933,7 +933,7 @@ def test_FLOW007_needs_references():
 def test_FLOW007_accepts_an_output_the_compiler_forwards():
     specs = {
         "x/p@v1": mk_spec("x/p@v1", outputs=["v"]),
-        "x/c@v1": mk_spec("x/c@v1", inputs={"v": {}}),
+        "x/c@v1": mk_spec("x/c@v1", inputs={"v": {"required": True}}),
     }
     recipe = (
         "on: push\njobs:\n  a:\n    steps: [{id: p, uses: x/p@v1}]\n"

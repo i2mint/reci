@@ -452,6 +452,11 @@ def detect_cross_job_edges(
                 # Skip if already wired explicitly or from intra-job output
                 if norm_name in {normalize_name(k) for k in node.with_}:
                     continue
+                # Another job's output feeds only a required input or one that
+                # ``bind:`` names: an optional input that merely shares a name with
+                # an output (``ref`` of actions/checkout) is left to its default.
+                if not input_spec.required and norm_name not in node.bind:
+                    continue
                 search_name = node.bind.get(norm_name, norm_name)
 
                 # Check intra-job first
