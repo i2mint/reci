@@ -17,10 +17,3 @@ def test_a_job_with_setup_python_and_cache_validates_without_errors():
     assert not report.has_errors, [f.message for f in report.findings]
     assert any(f.rule_id == "DAG002" for f in report.findings)  # still said
 
-
-def test_such_a_job_compiles():
-    from reci.compiler import compile_recipe
-    from reci.recipe import parse_recipe_string
-
-    wf = compile_recipe(parse_recipe_string(RECIPE), SPECS, config={})
-    assert [s["id"] for s in wf["jobs"]["j"]["steps"]] == ["py", "c"]

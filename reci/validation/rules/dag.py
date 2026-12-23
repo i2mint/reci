@@ -124,7 +124,8 @@ def check_duplicate_outputs(graph, config: dict[str, Any]) -> Iterable[Finding]:
 
     A warning: common pairs share names (``actions/setup-python`` and ``actions/cache``
     both output ``cache-hit``), and that is only a problem for a step reading the
-    name, which FLOW002 reports as ambiguous wiring.
+    name: in the same job FLOW002 reports it as ambiguous wiring (the nearest
+    producer wins); a reader in another job gets the job's last producer.
     """
     for job_id in graph.job_ids():
         output_sources: dict[str, list[str]] = {}
