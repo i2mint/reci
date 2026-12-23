@@ -1,8 +1,10 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:13:57.969148Z
-commit_sha,acb0a2ae761ec8daf6ce8cec2b70bb578a412f40
-commit_message,Merge dae3d10479396ddb7bf5834c5d5493d40d900373 into 77a63456293d6b5f2d3b9526b52e40827e7d5772
+timestamp,2026-12-23T17:16:22.572518Z
+commit_sha,1cc648f8272e08eee771b447f11b8aba5a3e0df8
+commit_message,"DAG002 is a warning: steps of a job may share an output name (#74)
+
+DAG002 (steps of a job with an output of the same name) is a warning, so such a job compiles."
 python_version,3.10
 metrics.umpyre_stats.num_functions,171
 metrics.umpyre_stats.num_classes,21
@@ -16,11 +18,11 @@ metrics.umpyre_stats.comment_lines_ratio,0.04109239407861154
 metrics.umpyre_stats.function_lines_ratio,0.7332822868810618
 metrics.umpyre_stats.mean_lines_per_function,16.801169590643276
 metrics.umpyre_stats.files_analyzed,25
-metrics.umpyre_stats.pypi_version,0.0.39
+metrics.umpyre_stats.pypi_version,0.0.40
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T17:12:49Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T17:15:29Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51390840715
+metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51391746960
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,3.4031620553359683
 metrics.wily.maintainability_index,60.50723702005681
@@ -31,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.175079584121704
+collection_duration_seconds,1.1428840160369873
