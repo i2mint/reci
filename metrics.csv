@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:00:10.609846Z
+timestamp,2026-12-23T16:00:18.852307Z
 commit_sha,7f87b55627b36a35f568aa7a281876dd2312fbbf
 commit_message,"Test the scoped scaffold placeholder; config docstring states the cross-job rule
 
@@ -38,4 +38,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.855591058731079
+collection_duration_seconds,1.7059311866760254
