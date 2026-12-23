@@ -1,0 +1,47 @@
+{
+  "collection_duration_seconds": 0.5908060073852539,
+  "commit_message": "Merge 4cccbfc3e3c150e2fa715caf80787b9bbeb4bca4 into 02574758c6525d575fd853764cc50edddc104731",
+  "commit_sha": "ac7402fbfc6eb5443739652d3832510af18a8dbd",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 156,
+      "comment_lines_ratio": 0.04002052334530529,
+      "docs_lines": 484,
+      "empty_lines": 717,
+      "empty_lines_ratio": 0.18394048229861468,
+      "files_analyzed": 25,
+      "function_lines": 2853,
+      "function_lines_ratio": 0.7319138019497178,
+      "mean_lines_per_function": 16.68421052631579,
+      "num_classes": 21,
+      "num_functions": 171,
+      "pypi_version": "0.0.38",
+      "total_lines": 3898
+    },
+    "wily": {
+      "cyclomatic_avg": 0.0,
+      "error": "wily not installed",
+      "files_analyzed": 0,
+      "maintainability_index": 0.0,
+      "total_loc": 0
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T16:00:40Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/51375608698",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T16:03:32.502163Z",
+  "workflow_status": {}
+}

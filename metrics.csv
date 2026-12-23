@@ -1,10 +1,8 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:03:22.595567Z
-commit_sha,4cccbfc3e3c150e2fa715caf80787b9bbeb4bca4
-commit_message,"DAG002 docs: FLOW002 covers a reader in the same job; a reader in another job gets the last producer
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+timestamp,2026-12-23T16:03:32.502163Z
+commit_sha,ac7402fbfc6eb5443739652d3832510af18a8dbd
+commit_message,Merge 4cccbfc3e3c150e2fa715caf80787b9bbeb4bca4 into 02574758c6525d575fd853764cc50edddc104731
 python_version,3.10
 metrics.umpyre_stats.num_functions,171
 metrics.umpyre_stats.num_classes,21
@@ -34,4 +32,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.5584394931793213
+collection_duration_seconds,0.5908060073852539
