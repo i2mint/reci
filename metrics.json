@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 3.3267300128936768,
-  "commit_message": "Wire an input from another job only when it is required or named in bind\n\nAny optional input whose name matched another job's output was wired to it.\nactions/checkout has an input and an output both called ref, so two jobs that\ncheck out fed each other, which made a cycle and stopped the compile. An\noptional input now keeps its default unless bind: names it.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-  "commit_sha": "6e8a1b83c07ec2271f6d5abe095772206cb7eaf9",
+  "collection_duration_seconds": 3.453206777572632,
+  "commit_message": "Merge 6e8a1b83c07ec2271f6d5abe095772206cb7eaf9 into 02574758c6525d575fd853764cc50edddc104731",
+  "commit_sha": "28fcb53fb35470777562f5f779762c37486552aa",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,19 +11,19 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 15656,
-      "comment_lines_ratio": 0.05242485023623998,
-      "docs_lines": 22480,
-      "empty_lines": 35445,
-      "empty_lines_ratio": 0.11868924480221808,
-      "files_analyzed": 745,
-      "function_lines": 119573,
-      "function_lines_ratio": 0.4003957982433523,
-      "mean_lines_per_function": 14.747533300444006,
-      "num_classes": 1993,
-      "num_functions": 8108,
+      "comment_lines": 15625,
+      "comment_lines_ratio": 0.052636543404514784,
+      "docs_lines": 22494,
+      "empty_lines": 35157,
+      "empty_lines_ratio": 0.11843474921424169,
+      "files_analyzed": 735,
+      "function_lines": 118314,
+      "function_lines_ratio": 0.3985689597671528,
+      "mean_lines_per_function": 14.75052985911981,
+      "num_classes": 1981,
+      "num_functions": 8021,
       "pypi_version": "0.0.38",
-      "total_lines": 298637
+      "total_lines": 296847
     },
     "wily": {
       "cyclomatic_avg": 0.0,
@@ -42,6 +42,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T15:54:31.755425Z",
+  "timestamp": "2026-12-23T15:54:37.773873Z",
   "workflow_status": {}
 }
