@@ -10,8 +10,14 @@ from reci.validation.rules import register_rule
 
 
 def _all_config_references(graph) -> set[str]:
-    """Collect all config keys referenced by any node's input resolution."""
+    """Collect all config keys referenced by any node's input resolution, and every
+    ``${{ config.key }}`` the recipe itself writes (a ``with:`` value, a ``run:``,
+    an ``if:``)."""
+    from reci.recipe_checks import config_references
+
     refs: set[str] = set()
+    if graph.recipe is not None:
+        refs.update(name for _, name, _ in config_references(graph.recipe))
     for node in graph.nodes():
         for norm_name in node.input_specs:
             if norm_name in {normalize_name(k) for k in node.with_}:
