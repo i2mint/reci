@@ -1,26 +1,26 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T15:54:37.773873Z
+timestamp,2026-12-23T15:54:53.655792Z
 commit_sha,28fcb53fb35470777562f5f779762c37486552aa
 commit_message,Merge 6e8a1b83c07ec2271f6d5abe095772206cb7eaf9 into 02574758c6525d575fd853764cc50edddc104731
 python_version,3.10
-metrics.umpyre_stats.num_functions,8021
-metrics.umpyre_stats.num_classes,1981
-metrics.umpyre_stats.total_lines,296847
-metrics.umpyre_stats.empty_lines,35157
-metrics.umpyre_stats.comment_lines,15625
-metrics.umpyre_stats.docs_lines,22494
-metrics.umpyre_stats.function_lines,118314
-metrics.umpyre_stats.empty_lines_ratio,0.11843474921424169
-metrics.umpyre_stats.comment_lines_ratio,0.052636543404514784
-metrics.umpyre_stats.function_lines_ratio,0.3985689597671528
-metrics.umpyre_stats.mean_lines_per_function,14.75052985911981
-metrics.umpyre_stats.files_analyzed,735
+metrics.umpyre_stats.num_functions,8108
+metrics.umpyre_stats.num_classes,1993
+metrics.umpyre_stats.total_lines,298637
+metrics.umpyre_stats.empty_lines,35445
+metrics.umpyre_stats.comment_lines,15656
+metrics.umpyre_stats.docs_lines,22480
+metrics.umpyre_stats.function_lines,119573
+metrics.umpyre_stats.empty_lines_ratio,0.11868924480221808
+metrics.umpyre_stats.comment_lines_ratio,0.05242485023623998
+metrics.umpyre_stats.function_lines_ratio,0.4003957982433523
+metrics.umpyre_stats.mean_lines_per_function,14.747533300444006
+metrics.umpyre_stats.files_analyzed,745
 metrics.umpyre_stats.pypi_version,0.0.38
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-11-23T21:42:59Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T15:54:38Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/45272402607
+metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51374279936
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,0.0
 metrics.wily.maintainability_index,0.0
@@ -36,4 +36,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,3.453206777572632
+collection_duration_seconds,4.450177907943726
