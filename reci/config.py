@@ -75,7 +75,10 @@ def scaffold_placeholder_keys(
         everywhere = graph.upstream_output_names(node)
         for norm_name, inp in node.input_specs.items():
             search = node.bind.get(norm_name, norm_name)
-            if norm_name in provided or search in same_job or search in everywhere:
+            fed_across = search in everywhere and (
+                inp.required or norm_name in node.bind
+            )  # as the compiler wires other jobs' outputs
+            if norm_name in provided or search in same_job or fed_across:
                 continue
             scoped = f"{action_local_name(node.ref)}__{norm_name}" if node.ref else None
             uses.setdefault(norm_name, []).append(
@@ -128,7 +131,12 @@ def collect_required_config_keys(
             is_required = inp.required and inp.default is None
             if search in same_job:
                 continue
-            if search not in everywhere:  # fed from another job: needs no key
+            # fed from another job (the compiler wires only a required input or one
+            # bind: names): needs no key
+            fed_across = search in everywhere and (
+                inp.required or norm_name in node.bind
+            )
+            if not fed_across:
                 record(norm_name, is_required)
 
     # Keys the recipe itself references as ${{ config.X }} must exist too.

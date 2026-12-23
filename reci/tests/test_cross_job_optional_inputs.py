@@ -38,3 +38,18 @@ def test_an_optional_input_named_in_bind_is_still_wired():
     assert wf["jobs"]["test"]["steps"][0]["with"] == {
         "path": "${{ needs.build.outputs.artifact }}"
     }
+
+
+def test_config_keys_count_an_unbound_optional_input_as_not_fed():
+    from reci.config import collect_required_config_keys
+
+    setup = mk_spec("x/setup@v1", inputs={"python_version": {}}, outputs=["python_version"])
+    recipe = (
+        "on: push\njobs:\n"
+        "  a:\n    steps: [{id: s, uses: x/setup@v1}]\n"
+        "  b:\n    steps: [{id: s, uses: x/setup@v1}]\n"
+    )
+    keys = collect_required_config_keys(
+        parse_recipe_string(recipe), {"x/setup@v1": setup}
+    )
+    assert keys == {"python_version": False}  # optional: offered, not required

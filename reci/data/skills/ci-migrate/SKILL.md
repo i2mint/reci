@@ -66,7 +66,7 @@ Wait for the user to confirm before writing the recipe.
 Translate the workflow into a reci recipe:
 
 1. **Remove the setup/config job** — reci generates it. Move hardcoded values into `[tool.ci]` config.
-2. **Strip cross-job output forwarding** — just use the action outputs directly; reci wires them.
+2. **Strip cross-job output forwarding** — just use the action outputs directly; reci wires them into required inputs (an optional input takes another job's output only with `bind:`).
 3. **Replace hardcoded values** with `${{ config.X }}` references.
 4. **Add `bind:` mappings** where upstream output names don't match downstream input names.
 5. **Add `outputs:`** to `run:` steps that write to `$GITHUB_OUTPUT`.
