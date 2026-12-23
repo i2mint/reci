@@ -35,6 +35,11 @@ explicit `needs:` alone is DAG001’s.
 
 Flag duplicate output names within a job (at the job output level).
 
+A warning: common pairs share names (`actions/setup-python` and `actions/cache`
+both output `cache-hit`), and that is only a problem for a step reading the
+name: in the same job FLOW002 reports it as ambiguous wiring (the nearest
+producer wins); a reader in another job gets the job’s last producer.
+
 * **Return type:**
   [`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Finding`](reci.validation.report.html.md#reci.validation.report.Finding)]
 

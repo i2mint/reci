@@ -1,17 +1,19 @@
 # About this build
 
-This documentation was built on **2026-12-23 17:14 UTC** from commit 9e44f86 on branch main, for **reci 0.0.40** (from pyproject.toml).
+This documentation was built on **2026-12-23 17:17 UTC** from commit 5074abb on branch main, for **reci 0.0.41** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.41) is ahead of the latest release on PyPI (0.0.40): these docs describe unreleased code.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 9e44f86617b0f239162a0663664ce4ddef38324a |
+| Commit              | 5074abb6df0812cbed5f963c02227eb4349dd948 |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.40                                   |
+| Tags at this commit | 0.0.41                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/reci           |
 
@@ -20,9 +22,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/reci                                                                   |
-| Run          | 51391276876                                                                   |
+| Run          | 51391879283                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 77a63456293d6b5f2d3b9526b52e40827e7d5772 (in the history of the built commit) |
+| Event commit | 1cc648f8272e08eee771b447f11b8aba5a3e0df8 (in the history of the built commit) |
 
 ## Tools
 
@@ -47,13 +49,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.40, the same as the documented version.
+Latest release: 0.0.40, older than the documented version (0.0.41).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/reci && cd reci
-git checkout 9e44f86617b0f239162a0663664ce4ddef38324a
+git checkout 5074abb6df0812cbed5f963c02227eb4349dd948
 pip install "epythet==0.2.31"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

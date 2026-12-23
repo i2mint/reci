@@ -1,4 +1,4 @@
-> built 2026-12-23 17:14 UTC from 9e44f86 (main) · reci 0.0.40. Details: build_info.json
+> built 2026-12-23 17:17 UTC from 5074abb (main) · reci 0.0.41. Details: build_info.json
 
 # index.html.md
 
@@ -149,30 +149,30 @@ For each action input, the compiler resolves its value using this precedence:
 
 ESLint-style severity (`error`/`warning`/`info`) with ruff-style rule prefixes:
 
-| Rule    | Category   | What it catches                                                                                                                                                          |
-|---------|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| DAG001  | Structure  | Cycle detected                                                                                                                                                           |
-| DAG002  | Structure  | Duplicate output name in a job                                                                                                                                           |
-| DAG004  | Structure  | A step neither consumes nor produces any wired data (isolated node)                                                                                                      |
-| DAG005  | Structure  | Data flow between jobs makes their `needs` form a cycle                                                                                                                  |
-| DAG006  | Structure  | `needs:` names a job that does not exist (`setup` exists only with config)                                                                                               |
-| DAG007  | Structure  | A recipe job is named `setup` while config is supplied                                                                                                                   |
-| FLOW001 | Data flow  | Required input has no source                                                                                                                                             |
-| FLOW002 | Data flow  | Ambiguous wiring (multiple upstream matches, in a job or across jobs)                                                                                                    |
-| FLOW004 | Data flow  | Declared output never consumed downstream (info)                                                                                                                         |
-| FLOW005 | Data flow  | A string output wired to a likely-boolean input                                                                                                                          |
-| FLOW006 | Data flow  | Job output consumed downstream comes from a matrix job (non-deterministic) or a job with `if:` (skipped consumer)                                                        |
-| FLOW007 | Data flow  | `steps.<id>.outputs.<n>` or `needs.<job>.outputs.<n>` reference that resolves to nothing (unknown or not-yet-run step, undeclared output, job not needed)                |
-| CONF001 | Config     | Required config key missing                                                                                                                                              |
-| CONF003 | Config     | Config key present but neither referenced by any action input nor written as `${{ config.key }}` in the recipe (info)                                                    |
-| CONF004 | Config     | `${{ config.X }}` names a key that is not in the config, or sits where GitHub has no `needs` context (workflow `env`, job `permissions`)                                 |
-| CONF005 | Config     | A config key is not a valid output id, or a value holds characters (CR, NUL, C0/C1 controls, U+2028/9) the setup job cannot export unchanged                             |
-| CONF006 | Config     | An empty-string config value overrides the default of an action input                                                                                                    |
-| CONF007 | Config     | A `<REQUIRED: ...>` placeholder written by `reci scaffold` was left unfilled                                                                                             |
-| CONF008 | Config     | An `if:` that is just a boolean config value (`if: config.flag`): config values reach the workflow as strings, so it is true for `'false'` too; compare with `== 'true'` |
-| PURE001 | Purity     | `run:` step breaks typed contract                                                                                                                                        |
-| PURE002 | Purity     | A `run:` step writes to `$GITHUB_OUTPUT` (info)                                                                                                                          |
-| ACT002  | Action     | Referenced action not found                                                                                                                                              |
+| Rule    | Category   | What it catches                                                                                                                                                                 |
+|---------|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DAG001  | Structure  | Cycle detected                                                                                                                                                                  |
+| DAG002  | Structure  | Duplicate output name in a job (a warning: a reader in the same job is reported by FLOW002 and gets the nearest producer; a reader in another job gets the job’s last producer) |
+| DAG004  | Structure  | A step neither consumes nor produces any wired data (isolated node)                                                                                                             |
+| DAG005  | Structure  | Data flow between jobs makes their `needs` form a cycle                                                                                                                         |
+| DAG006  | Structure  | `needs:` names a job that does not exist (`setup` exists only with config)                                                                                                      |
+| DAG007  | Structure  | A recipe job is named `setup` while config is supplied                                                                                                                          |
+| FLOW001 | Data flow  | Required input has no source                                                                                                                                                    |
+| FLOW002 | Data flow  | Ambiguous wiring (multiple upstream matches, in a job or across jobs)                                                                                                           |
+| FLOW004 | Data flow  | Declared output never consumed downstream (info)                                                                                                                                |
+| FLOW005 | Data flow  | A string output wired to a likely-boolean input                                                                                                                                 |
+| FLOW006 | Data flow  | Job output consumed downstream comes from a matrix job (non-deterministic) or a job with `if:` (skipped consumer)                                                               |
+| FLOW007 | Data flow  | `steps.<id>.outputs.<n>` or `needs.<job>.outputs.<n>` reference that resolves to nothing (unknown or not-yet-run step, undeclared output, job not needed)                       |
+| CONF001 | Config     | Required config key missing                                                                                                                                                     |
+| CONF003 | Config     | Config key present but neither referenced by any action input nor written as `${{ config.key }}` in the recipe (info)                                                           |
+| CONF004 | Config     | `${{ config.X }}` names a key that is not in the config, or sits where GitHub has no `needs` context (workflow `env`, job `permissions`)                                        |
+| CONF005 | Config     | A config key is not a valid output id, or a value holds characters (CR, NUL, C0/C1 controls, U+2028/9) the setup job cannot export unchanged                                    |
+| CONF006 | Config     | An empty-string config value overrides the default of an action input                                                                                                           |
+| CONF007 | Config     | A `<REQUIRED: ...>` placeholder written by `reci scaffold` was left unfilled                                                                                                    |
+| CONF008 | Config     | An `if:` that is just a boolean config value (`if: config.flag`): config values reach the workflow as strings, so it is true for `'false'` too; compare with `== 'true'`        |
+| PURE001 | Purity     | `run:` step breaks typed contract                                                                                                                                               |
+| PURE002 | Purity     | A `run:` step writes to `$GITHUB_OUTPUT` (info)                                                                                                                                 |
+| ACT002  | Action     | Referenced action not found                                                                                                                                                     |
 
 Planned, not implemented yet (each lands with accept and reject tests when a real workflow needs it): FLOW003 (input resolved from an action.yml default), CONF002 (optional config key missing), PURE003 (`if:` on a step, with pattern alternatives), ACT001 (`required: true` in action.yml not enforced at runtime), ACT003 (action output not declared in action.yml). The design notes behind them are in `misc/docs/ci_tool_research_report.md`.
 
@@ -1298,6 +1298,11 @@ explicit `needs:` alone is DAG001’s.
 
 Flag duplicate output names within a job (at the job output level).
 
+A warning: common pairs share names (`actions/setup-python` and `actions/cache`
+both output `cache-hit`), and that is only a problem for a step reading the
+name: in the same job FLOW002 reports it as ambiguous wiring (the nearest
+producer wins); a reader in another job gets the job’s last producer.
+
 * **Return type:**
   [`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Finding`](_autosummary/reci.validation.report.html.md#reci.validation.report.Finding)]
 
@@ -1570,18 +1575,20 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 17:14 UTC** from commit 9e44f86 on branch main, for **reci 0.0.40** (from pyproject.toml).
+This documentation was built on **2026-12-23 17:17 UTC** from commit 5074abb on branch main, for **reci 0.0.41** (from pyproject.toml).
 
-#### NOTE
-Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
+#### WARNING
+The documentation and the package may be misaligned:
+
+- The documented version (0.0.41) is ahead of the latest release on PyPI (0.0.40): these docs describe unreleased code.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 9e44f86617b0f239162a0663664ce4ddef38324a |
+| Commit              | 5074abb6df0812cbed5f963c02227eb4349dd948 |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.40                                   |
+| Tags at this commit | 0.0.41                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/reci           |
 
@@ -1590,9 +1597,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/reci                                                                   |
-| Run          | 51391276876                                                                   |
+| Run          | 51391879283                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 77a63456293d6b5f2d3b9526b52e40827e7d5772 (in the history of the built commit) |
+| Event commit | 1cc648f8272e08eee771b447f11b8aba5a3e0df8 (in the history of the built commit) |
 
 ## Tools
 
@@ -1617,13 +1624,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.0.40, the same as the documented version.
+Latest release: 0.0.40, older than the documented version (0.0.41).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/reci && cd reci
-git checkout 9e44f86617b0f239162a0663664ce4ddef38324a
+git checkout 5074abb6df0812cbed5f963c02227eb4349dd948
 pip install "epythet==0.2.31"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

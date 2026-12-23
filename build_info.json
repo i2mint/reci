@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T17:14:44Z",
+  "built_at": "2026-12-23T17:17:44Z",
   "package": {
     "name": "reci",
-    "version": "0.0.40",
+    "version": "0.0.41",
     "display_name": "reci",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "9e44f86617b0f239162a0663664ce4ddef38324a",
-    "short_commit": "9e44f86",
+    "commit": "5074abb6df0812cbed5f963c02227eb4349dd948",
+    "short_commit": "5074abb",
     "branch": "main",
     "tags": [
-      "0.0.40"
+      "0.0.41"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/reci",
-    "commit_url": "https://github.com/i2mint/reci/commit/9e44f86617b0f239162a0663664ce4ddef38324a",
+    "commit_url": "https://github.com/i2mint/reci/commit/5074abb6df0812cbed5f963c02227eb4349dd948",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/reci",
-    "sha": "77a63456293d6b5f2d3b9526b52e40827e7d5772",
+    "sha": "1cc648f8272e08eee771b447f11b8aba5a3e0df8",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51391276876",
-    "run_url": "https://github.com/i2mint/reci/actions/runs/51391276876",
+    "run_id": "51391879283",
+    "run_url": "https://github.com/i2mint/reci/actions/runs/51391879283",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -63,13 +63,15 @@
   "pypi": {
     "checked": true,
     "latest": "0.0.40",
-    "relation": "same",
+    "relation": "ahead",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/reci && cd reci\ngit checkout 9e44f86617b0f239162a0663664ce4ddef38324a\npip install \"epythet==0.2.31\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/reci && cd reci\ngit checkout 5074abb6df0812cbed5f963c02227eb4349dd948\npip install \"epythet==0.2.31\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": true,
-    "notes": []
+    "aligned": false,
+    "notes": [
+      "The documented version (0.0.41) is ahead of the latest release on PyPI (0.0.40): these docs describe unreleased code."
+    ]
   }
 }
