@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 1.2530889511108398,
-  "commit_message": "DAG002 docs: FLOW002 covers a reader in the same job; a reader in another job gets the last producer\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
-  "commit_sha": "2835c35aa2f36f10791c76863d6a762e8f7b9233",
+  "collection_duration_seconds": 1.199625015258789,
+  "commit_message": "Merge 2835c35aa2f36f10791c76863d6a762e8f7b9233 into 179be2edef7edcb73876ff4264d594a46c05479a",
+  "commit_sha": "c026d41ad4b1ae189413dc6922865cb307377620",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T17:12:15.979926Z",
+  "timestamp": "2026-12-23T17:12:18.477599Z",
   "workflow_status": {}
 }
