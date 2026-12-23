@@ -1,8 +1,13 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T15:56:56.310686Z
-commit_sha,ccb48672be6bc5cd7cb1d55a6e43f147a4d06964
-commit_message,Merge 0686418be4b6e399e955d1358e0c49c4b1cb2900 into 02574758c6525d575fd853764cc50edddc104731
+timestamp,2026-12-23T15:57:01.498447Z
+commit_sha,0686418be4b6e399e955d1358e0c49c4b1cb2900
+commit_message,"Config keys follow the same cross-job rule; README and migrate skill say so
+
+An optional input that bind: does not name is no longer fed from another job,
+so config-key collection and scaffold placeholders now offer a key for it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,171
 metrics.umpyre_stats.num_classes,21
@@ -36,4 +41,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.429877758026123
+collection_duration_seconds,1.817275047302246
