@@ -1,40 +1,34 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:34:41.716386Z
-commit_sha,4a00df8b9a8d079f29a57318a61dfe519febe66e
-commit_message,"CONF003 counts ${{ config.key }} in the recipe as use (#76)
-
-A key the recipe writes itself (a with: value, a run:, an if:), as the README
-shows, was reported as not referenced; only action inputs without an explicit
-value counted.
-
-Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>"
+timestamp,2026-12-23T17:11:32.987329Z
+commit_sha,d72e250e4927a4055bee487d9e64a7cb1bd9f611
+commit_message,Merge f0d93a776bc287daa967b90da7fc6b39a3d24df0 into 179be2edef7edcb73876ff4264d594a46c05479a
 python_version,3.10
 metrics.umpyre_stats.num_functions,171
 metrics.umpyre_stats.num_classes,21
-metrics.umpyre_stats.total_lines,3898
+metrics.umpyre_stats.total_lines,3912
 metrics.umpyre_stats.empty_lines,717
-metrics.umpyre_stats.comment_lines,156
-metrics.umpyre_stats.docs_lines,481
-metrics.umpyre_stats.function_lines,2853
-metrics.umpyre_stats.empty_lines_ratio,0.18394048229861468
-metrics.umpyre_stats.comment_lines_ratio,0.04002052334530529
-metrics.umpyre_stats.function_lines_ratio,0.7319138019497178
-metrics.umpyre_stats.mean_lines_per_function,16.68421052631579
+metrics.umpyre_stats.comment_lines,161
+metrics.umpyre_stats.docs_lines,482
+metrics.umpyre_stats.function_lines,2867
+metrics.umpyre_stats.empty_lines_ratio,0.18328220858895705
+metrics.umpyre_stats.comment_lines_ratio,0.04115541922290389
+metrics.umpyre_stats.function_lines_ratio,0.7328732106339468
+metrics.umpyre_stats.mean_lines_per_function,16.76608187134503
 metrics.umpyre_stats.files_analyzed,25
-metrics.umpyre_stats.pypi_version,0.0.38
+metrics.umpyre_stats.pypi_version,0.0.39
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T16:27:41Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T16:36:27Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51381523571
+metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51383508025
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,3.4
-metrics.wily.maintainability_index,59.617718992215885
-metrics.wily.total_loc,7845
-metrics.wily.files_analyzed,40
+metrics.wily.cyclomatic_avg,3.403960396039604
+metrics.wily.maintainability_index,59.65039851923725
+metrics.wily.total_loc,7934
+metrics.wily.files_analyzed,41
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.1551768779754639
+collection_duration_seconds,1.179943323135376
