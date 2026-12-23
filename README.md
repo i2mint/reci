@@ -136,7 +136,7 @@ reci scaffold recipe.yml
 For each action input, the compiler resolves its value using this precedence:
 
 1. **Explicit `with:`** in the recipe — used verbatim
-2. **Upstream output match** — `${{ steps.<id>.outputs.<name> }}`
+2. **Upstream output match** — `${{ steps.<id>.outputs.<name> }}`; an output of another job (`${{ needs.<job>.outputs.<name> }}`) feeds only a required input or one that `bind:` names, so an optional input that merely shares a name with an output (`ref` of `actions/checkout`) keeps its default
 3. **Config value** (scoped `action__key`, then shared `key`) — `${{ needs.setup.outputs.<key> }}`
 4. **Default from action.yml** — omitted (GitHub uses the default)
 5. **Required + no source** — validation error
