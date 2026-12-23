@@ -1,0 +1,47 @@
+{
+  "collection_duration_seconds": 1.4999899864196777,
+  "commit_message": "DAG002 is a warning: steps of a job may share an output name\n\nTwo steps of a job with an output of the same name were an error, so a job\nusing actions/cache twice, or actions/setup-python with actions/cache (both\noutput cache-hit), could not be compiled. Sharing a name only matters to a\nstep that reads it, which FLOW002 reports as ambiguous wiring.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+  "commit_sha": "41ce2226e6aabe27272b1611f121dff0a43b29cb",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 156,
+      "comment_lines_ratio": 0.04003079291762895,
+      "docs_lines": 483,
+      "empty_lines": 717,
+      "empty_lines_ratio": 0.18398768283294842,
+      "files_analyzed": 25,
+      "function_lines": 2852,
+      "function_lines_ratio": 0.7318450089812676,
+      "mean_lines_per_function": 16.678362573099417,
+      "num_classes": 21,
+      "num_functions": 171,
+      "pypi_version": "0.0.38",
+      "total_lines": 3897
+    },
+    "wily": {
+      "cyclomatic_avg": 0.0,
+      "error": "wily report failed: Usage: wily report [OPTIONS] FILE [METRICS]...\nTry 'wily report --help' for help.\n\nError: Invalid value for '-f' / '--format': 'json' is not one of 'CONSOLE', 'HTML'.\n",
+      "files_analyzed": 0,
+      "maintainability_index": 0.0,
+      "total_loc": 0
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T15:57:02Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/51374918094",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T15:58:20.277860Z",
+  "workflow_status": {}
+}
