@@ -1,8 +1,10 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-29T20:29:42.927402Z
-commit_sha,d1aab60c148d1f276aabdad645c5949d84946bf0
-commit_message,Merge 535d334c7349346c9b1af5b0630df615c3207a2e into 5074abb6df0812cbed5f963c02227eb4349dd948
+timestamp,2026-12-29T20:29:51.845957Z
+commit_sha,535d334c7349346c9b1af5b0630df615c3207a2e
+commit_message,"A broken config file of any kind ends in one line; package.json is written as UTF-8; ACT004 also stops scaffold
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,186
 metrics.umpyre_stats.num_classes,21
@@ -31,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.1395998001098633
+collection_duration_seconds,0.8865883350372314
