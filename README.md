@@ -169,6 +169,7 @@ ESLint-style severity (`error`/`warning`/`info`) with ruff-style rule prefixes:
 | PURE001 | Purity | `run:` step breaks typed contract |
 | PURE002 | Purity | A `run:` step writes to `$GITHUB_OUTPUT` (info) |
 | ACT002 | Action | Referenced action not found (never for a `docker://` image, which has no contract) |
+| ACT004 | Action | `bind:` on a `docker://` step: an image declares no inputs to bind |
 
 Planned, not implemented yet (each lands with accept and reject tests when a real workflow needs it): FLOW003 (input resolved from an action.yml default), CONF002 (optional config key missing), PURE003 (`if:` on a step, with pattern alternatives), ACT001 (`required: true` in action.yml not enforced at runtime), ACT003 (action output not declared in action.yml). The design notes behind them are in `misc/docs/ci_tool_research_report.md`.
 
@@ -183,14 +184,14 @@ Read CI config from your project file of choice:
 | `package-json` | `"ci"` key | json |
 | `yaml` | `.ci.yml` | ruamel.yaml |
 
-Without `--config-adapter`, the file decides: the one `--config-path` names, else the first of `pyproject.toml`, `package.json` and `.ci.yml` in the current folder. The command says on stderr which file it read, or that there is none. `[tool.wads.ci]` is read only with `--config-adapter wads`.
+Without `--config-adapter`, the file decides: the one `--config-path` names, else the first of `pyproject.toml`, a `package.json` with a `"ci"` mapping, `.ci.yml` and any other `package.json` (unless its `"ci"` is something else) in the current folder. The command says on stderr which file it read, or that there is none. `[tool.wads.ci]` is read only with `--config-adapter wads`.
 
 ## Where actions are read from
 
 | `uses:` | Contract read from |
 |---------|---------|
 | `owner/repo/path@ref` | GitHub. A private repository needs a token in `GH_TOKEN` or `GITHUB_TOKEN`, sent only when the file cannot be read without one |
-| `./path` | `action.yml` on disk, in the repository that holds the recipe |
+| `./path` | `action.yml` on disk, in the repository that holds the workflow (`validate`: the recipe) |
 | `docker://image` | none: an image declares no inputs or outputs |
 
 Fetched files are kept in `~/.cache/reci/actions` (`$XDG_CACHE_HOME`, or `%LOCALAPPDATA%` on Windows). An action pinned to a full commit SHA is fetched once. A tag or a branch is fetched at each run, and its last copy serves, with a warning, when GitHub cannot be reached.

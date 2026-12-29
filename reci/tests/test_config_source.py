@@ -5,7 +5,7 @@ import json
 import pytest
 
 from reci import __main__ as cli
-from reci.adapters import adapter_for_file, get_adapter
+from reci.adapters import adapter_for_file, detect_adapter, get_adapter
 from reci.tests._helpers import mk_spec
 
 RECIPE = "on: push\njobs:\n  t:\n    steps: [{id: b, uses: x/build@v1}]\n"
@@ -62,3 +62,25 @@ def test_scaffold_writes_into_the_file_the_project_has(project):
 )
 def test_the_adapter_of_a_file(path, name):
     assert type(adapter_for_file(path)) is type(get_adapter(name))
+
+
+@pytest.mark.parametrize("text", ["{", '{"ci": "npm test"}', '{"ci": true}', "[]"])
+def test_a_package_json_that_is_not_for_reci_is_passed_over(project, text, capsys):
+    (project / "package.json").write_text(text)
+    assert detect_adapter(".") is None
+    assert cli._load_config() == {}
+    (project / ".ci.yml").write_text("node_version: '22'\n")
+    assert cli._load_config() == {"node_version": "22"}
+    capsys.readouterr()
+    with pytest.raises(SystemExit) as e:  # but named, it is an error, in one line
+        cli._load_config(config_path="package.json")
+    assert e.value.code == 1
+    assert "error: cannot read the config file package.json" in capsys.readouterr().err
+    assert (project / "package.json").read_text() == text
+
+
+def test_a_package_json_without_ci_comes_after_a_ci_yml(project):
+    (project / "package.json").write_text('{"name": "p"}')
+    assert type(detect_adapter(".")).__name__ == "PackageJsonAdapter"
+    (project / ".ci.yml").write_text("node_version: '22'\n")
+    assert type(detect_adapter(".")).__name__ == "YamlAdapter"

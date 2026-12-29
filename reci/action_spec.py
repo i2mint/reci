@@ -155,6 +155,7 @@ _METADATA_FILES = ("action.yml", "action.yaml")
 #: Variables that may hold a GitHub token, in the order the ``gh`` command reads them.
 _TOKEN_VARS = ("GH_TOKEN", "GITHUB_TOKEN")
 _FULL_SHA = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+_IMAGE = re.compile(r"docker://[^\s/]\S*")
 
 
 def action_kind(ref: str) -> str:
@@ -165,9 +166,9 @@ def action_kind(ref: str) -> str:
     >>> action_kind("actions/checkout@v4")
     'github'
     """
-    if ref.startswith("docker://") and ref != "docker://":
+    if _IMAGE.fullmatch(ref):
         return "docker"
-    if ref == "." or ref.startswith(("./", "../")):
+    if ref.startswith("./"):  # GitHub takes no other spelling, "../out" or "." included
         return "local"
     return "github"
 
@@ -200,7 +201,8 @@ class ActionFetchError(Exception):
 
 def action_cache_dir() -> Path:
     """The folder that keeps fetched action files: ``reci/actions`` in the user's cache."""
-    if base := os.environ.get("XDG_CACHE_HOME"):
+    base = os.environ.get("XDG_CACHE_HOME", "")
+    if os.path.isabs(base):  # the XDG specification: a relative one is ignored
         return Path(base) / "reci" / "actions"
     if sys.platform == "win32" and (base := os.environ.get("LOCALAPPDATA")):
         return Path(base) / "reci" / "actions"
@@ -212,11 +214,13 @@ def _cache_file(ref: str) -> Path:
     return action_cache_dir() / f"{hashlib.sha256(ref.encode()).hexdigest()}.yml"
 
 
-def _read_cached(ref: str) -> str | None:
+def _read_cached(ref: str) -> dict | None:
+    """The copy kept of ``ref``, or None: there is none, or it is damaged."""
     try:
-        return _cache_file(ref).read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError, RuntimeError):  # RuntimeError: no home folder
-        return None
+        text = _cache_file(ref).read_text(encoding="utf-8")
+        return _metadata(text, source=ref)
+    except (OSError, UnicodeDecodeError, RuntimeError, ActionFetchError):
+        return None  # RuntimeError: no home folder
 
 
 def _write_cached(ref: str, text: str) -> None:
@@ -234,31 +238,47 @@ def _write_cached(ref: str, text: str) -> None:
 
 
 def _metadata(text: str, *, source: str) -> dict:
-    """``text`` parsed as the metadata of an action."""
+    """``text`` parsed as the metadata of an action, its shape checked."""
     try:
         data = load_yaml_string(text)
     except Exception as e:  # noqa: BLE001 - ruamel's errors share no public base
         raise ActionFetchError(f"{source} is not valid YAML: {e}") from e
     if not isinstance(data, dict):
         raise ActionFetchError(f"{source} is not an action: it holds no mapping")
+    for key in ("inputs", "outputs"):
+        declared = data.get(key) or {}
+        if not isinstance(declared, dict):
+            raise ActionFetchError(f"{source}: '{key}' is not a mapping")
+        for name, meta in declared.items():
+            if not isinstance(name, str) or not isinstance(meta or {}, dict):
+                raise ActionFetchError(f"{source}: '{key}' has a malformed '{name}'")
     return data
 
 
+def _token() -> str | None:
+    """The first GitHub token the environment holds that a request can carry."""
+    for token in (os.environ.get(var, "").strip() for var in _TOKEN_VARS):
+        if token and token.isascii() and token.isprintable():
+            return token
+    return None
+
+
 def _get(url: str) -> tuple[str | None, bool]:
-    """``(text, reached)`` of ``url`` on GitHub. The token is sent only for a file that
-    cannot be read without one, and httpx drops it when redirected to another host."""
-    token = next(filter(None, map(os.environ.get, _TOKEN_VARS)), None)
-    reached = False
+    """``(text, reached)`` of ``url`` on GitHub, ``reached`` when each request got an answer
+    about the file. The token is sent only for a file that cannot be read without one, and
+    httpx drops it when redirected to another host."""
+    token = _token()
+    reached = True
     for headers in ({}, {"Authorization": f"Bearer {token}"}) if token else ({},):
         kwargs = {"headers": headers} if headers else {}
         try:
             resp = httpx.get(url, follow_redirects=True, timeout=15, **kwargs)
         except httpx.HTTPError:
-            break
+            return None, False
         if resp.status_code == 200:
             return resp.text, True
         # 429 and 5xx say nothing about whether the file is there
-        reached = resp.status_code != 429 and resp.status_code < 500
+        reached = reached and resp.status_code != 429 and resp.status_code < 500
     return None, reached
 
 
@@ -269,8 +289,13 @@ def fetch_action_yml(ref: str) -> dict:
     only when GitHub cannot be reached, with a warning in the log.
     """
     owner, repo, subpath, tag = _parse_ref(ref)
-    if _FULL_SHA.fullmatch(tag) and (text := _read_cached(ref)) is not None:
-        return _metadata(text, source=ref)
+    if owner in ("", ".", "..") or not repo:
+        raise ActionFetchError(
+            f"'{ref}' is not an action: write owner/repo[/path]@ref, ./path or "
+            "docker://image"
+        )
+    if _FULL_SHA.fullmatch(tag) and (data := _read_cached(ref)) is not None:
+        return data
     base = _raw_url(owner, repo, tag, subpath)
     urls = [f"{base}/{name}" for name in _METADATA_FILES]
     all_reached = True
@@ -283,11 +308,15 @@ def fetch_action_yml(ref: str) -> dict:
         all_reached = all_reached and reached
     tried = "Tried:\n" + "\n".join(f"  - {u}" for u in urls)
     if all_reached:
-        hint = "If its repository is private, set GH_TOKEN to a token that can read it. "
+        hint = (
+            "It is not there, or the token in GH_TOKEN or GITHUB_TOKEN cannot read it. "
+            if _token()
+            else "If its repository is private, set GH_TOKEN to a token that can read it. "
+        )
         raise ActionFetchError(f"Could not fetch action.yml for '{ref}'. {hint}{tried}")
-    if (text := _read_cached(ref)) is not None:
+    if (data := _read_cached(ref)) is not None:
         logger.warning("GitHub was not reached: using the last copy read of %s", ref)
-        return _metadata(text, source=ref)
+        return data
     raise ActionFetchError(
         f"Could not fetch action.yml for '{ref}': GitHub was not reached. {tried}"
     )
@@ -298,7 +327,11 @@ def read_local_action_yml(ref: str, *, root: str | os.PathLike = ".") -> dict:
     files = [Path(root) / ref / name for name in _METADATA_FILES]
     for file in files:
         if file.is_file():
-            return _metadata(file.read_text(encoding="utf-8"), source=str(file))
+            try:
+                text = file.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as e:
+                raise ActionFetchError(f"{file} cannot be read: {e}") from e
+            return _metadata(text, source=str(file))
     raise ActionFetchError(
         f"No action.yml for the local action '{ref}'. Looked for:\n"
         + "\n".join(f"  - {f}" for f in files)
@@ -361,13 +394,19 @@ def action_spec_from_declaration(
 
 
 def action_local_name(ref: str) -> str:
-    """Extract the last path segment of an action ref, normalized.
+    """Extract the last path segment of an action ref, normalized; for a local action or an
+    image, with what a step id cannot hold replaced (GitHub takes letters, digits, ``_``
+    and ``-``).
 
     >>> action_local_name('i2mint/wads/actions/run-tests@master')
     'run_tests'
     >>> action_local_name('actions/checkout@v4')
     'checkout'
+    >>> action_local_name('./tools/run-it/'), action_local_name('docker://alpine:3.20')
+    ('run_it', 'alpine_3_20')
     """
-    without_tag = ref.split("@", 1)[0]
+    without_tag = ref.split("@", 1)[0].rstrip("/")
     last_segment = without_tag.rsplit("/", 1)[-1]
+    if action_kind(ref) != "github":
+        last_segment = re.sub(r"[^A-Za-z0-9_-]+", "_", last_segment).strip("_")
     return normalize_name(last_segment)

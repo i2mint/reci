@@ -30,21 +30,30 @@ def get_adapter(name: str) -> ConfigAdapter:
 
 
 def detect_adapter(project_root: str) -> ConfigAdapter | None:
-    """Auto-detect the config adapter from project files."""
+    """Auto-detect the config adapter from project files.
+
+    A ``package.json`` without a ``"ci"`` mapping comes after ``.ci.yml``; one that cannot be
+    read, or whose ``"ci"`` is something else, is not reci's and is passed over.
+    """
     root = Path(project_root)
     if (root / "pyproject.toml").exists():
         from reci.adapters.pyproject import PyprojectTomlAdapter
 
         return PyprojectTomlAdapter()
-    if (root / "package.json").exists():
-        from reci.adapters.package_json import PackageJsonAdapter
+    from reci.adapters.package_json import PackageJsonAdapter
 
-        return PackageJsonAdapter()
+    package_json = PackageJsonAdapter()
+    try:
+        ci = package_json.read_ci(str(root / "package.json"))
+    except (OSError, ValueError):
+        package_json = ci = None
+    if ci is not None:
+        return package_json
     if (root / ".ci.yml").exists():
         from reci.adapters.yaml_adapter import YamlAdapter
 
         return YamlAdapter()
-    return None
+    return package_json
 
 
 def adapter_for_file(path: str) -> ConfigAdapter:

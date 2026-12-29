@@ -51,25 +51,40 @@ def _load_config(
         print(f"{prefix}no config file {path}: no config values", file=sys.stderr)
         return {}
     print(f"config: {path}", file=sys.stderr)
-    return adapter.read(path)
+    return _read_or_exit(adapter, path)
 
 
-def _repo_root(recipe_path: str) -> Path:
-    """The repository of the recipe, where GitHub resolves ``uses: ./path``; else the
-    current folder."""
-    folder = Path(recipe_path).resolve().parent
-    found = (p for p in (folder, *folder.parents) if (p / ".git").exists())
-    return next(found, Path("."))
+def _read_or_exit(adapter, path: str) -> dict[str, Any]:
+    """``adapter.read``, turning a file that cannot be read into a clean exit."""
+    try:
+        return adapter.read(path)
+    except (OSError, ValueError) as e:  # what json and tomllib raise are ValueErrors
+        print(f"error: cannot read the config file {path}: {e}", file=sys.stderr)
+        sys.exit(1)
 
 
-def _fetch_specs(recipe, recipe_path: str) -> dict[str, ActionSpec]:
+def _repo_root(*paths: str) -> Path:
+    """The repository that holds the first of ``paths`` to be in one, else the current
+    folder. GitHub resolves ``uses: ./path`` in the repository of the workflow, so its path
+    goes first where it is known."""
+    for path in paths:
+        folder = Path(path).absolute().parent  # not resolve(): a link counts where it is
+        for parent in (folder, *folder.parents):
+            if (parent / ".git").exists():  # a file, in a worktree or a submodule
+                return parent
+    return Path(".")
+
+
+def _fetch_specs(recipe, *paths: str) -> dict[str, ActionSpec]:
+    """The contract of each action of ``recipe``; local ones from the repository of
+    ``paths`` (:func:`_repo_root`)."""
     specs: dict[str, ActionSpec] = {}
     refs = [step.uses for job in recipe.jobs.values() for step in job.steps]
     for ref in dict.fromkeys(filter(None, refs)):
         kind = action_kind(ref)
         if kind == "docker":
             continue  # an image has no contract
-        where = {"root": _repo_root(recipe_path)} if kind == "local" else {}
+        where = {"root": _repo_root(*paths)} if kind == "local" else {}
         try:
             specs[ref] = action_spec_from_ref(ref, **where)
         except ActionFetchError as e:
@@ -95,7 +110,7 @@ def compile(
 ) -> None:
     """Compile a recipe into a GitHub Actions workflow YAML."""
     rec = parse_recipe(recipe)
-    specs = _fetch_specs(rec, recipe)
+    specs = _fetch_specs(rec, output, recipe)
     config = _load_config(config_adapter=config_adapter, config_path=config_path)
 
     # Validate first (its findings explain problems better than a compile
@@ -162,12 +177,12 @@ def scaffold(
 ) -> None:
     """Generate workflow YAML and config skeleton."""
     rec = parse_recipe(recipe)
-    specs = _fetch_specs(rec, recipe)
+    specs = _fetch_specs(rec, output, recipe)
 
     adapter, path = _config_source(config_adapter, config_path)
 
     # Read existing config or start fresh
-    existing = adapter.read(path) if Path(path).exists() else {}
+    existing = _read_or_exit(adapter, path) if Path(path).exists() else {}
     # Only required inputs get a placeholder: a "" for an optional one would
     # override the action's own default, and a key a step requires but another takes
     # as optional is scoped so it cannot shadow that default.

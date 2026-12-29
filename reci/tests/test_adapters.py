@@ -65,7 +65,7 @@ def test_detect_adapter_precedence(tmp_path):
     assert detect_adapter(str(tmp_path)) is None
     (tmp_path / ".ci.yml").write_text("a: 1\n")
     assert isinstance(detect_adapter(str(tmp_path)), YamlAdapter)
-    (tmp_path / "package.json").write_text("{}")
+    (tmp_path / "package.json").write_text('{"ci": {}}')
     assert isinstance(detect_adapter(str(tmp_path)), PackageJsonAdapter)
     (tmp_path / "pyproject.toml").write_text("")
     assert isinstance(detect_adapter(str(tmp_path)), PyprojectTomlAdapter)

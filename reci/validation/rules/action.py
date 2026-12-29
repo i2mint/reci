@@ -1,4 +1,4 @@
-"""Action metadata validation rules (ACT002)."""
+"""Action metadata validation rules (ACT002, ACT004)."""
 
 from __future__ import annotations
 
@@ -23,6 +23,23 @@ def check_action_not_found(graph, config: dict[str, Any]) -> Iterable[Finding]:
                 message=(
                     f"Action '{node.ref}' referenced by '{node.key}' "
                     f"could not be resolved. No action spec available."
+                ),
+                location=node.key,
+            )
+
+
+@register_rule("ACT004")
+def check_bind_on_image(graph, config: dict[str, Any]) -> Iterable[Finding]:
+    """``bind:`` on a ``docker://`` step, which declares no inputs to bind."""
+    for node in graph.nodes():
+        if node.ref and node.bind and action_kind(node.ref) == "docker":
+            yield Finding(
+                rule_id="ACT004",
+                severity=Severity.ERROR,
+                message=(
+                    f"'{node.key}' runs the image '{node.ref}', which declares no inputs, "
+                    "so 'bind:' does nothing. Pass a value with 'with:' instead, such as "
+                    "args: ${{ steps.<id>.outputs.<name> }}"
                 ),
                 location=node.key,
             )

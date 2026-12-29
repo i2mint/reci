@@ -12,10 +12,17 @@ from reci.adapters._flat import flatten as _flatten, merge_flat
 class PackageJsonAdapter:
     """Read/write CI config from ``"ci"`` key in package.json."""
 
-    def read(self, path: str) -> dict[str, Any]:
-        with open(path) as f:
+    def read_ci(self, path: str) -> dict[str, Any] | None:
+        """The ``"ci"`` mapping, None when there is none; ``ValueError`` for anything else."""
+        with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        return _flatten(data.get("ci") or {})
+        ci = data.get("ci") if isinstance(data, dict) else data
+        if ci is not None and not isinstance(ci, dict):
+            raise ValueError(f'"ci" in {path} is not a mapping')
+        return ci
+
+    def read(self, path: str) -> dict[str, Any]:
+        return _flatten(self.read_ci(path) or {})
 
     def write(self, path: str, config: dict[str, Any]) -> None:
         if Path(path).exists():

@@ -14,7 +14,7 @@ from typing import Any
 
 from ruamel.yaml.scalarbool import ScalarBoolean
 
-from reci.action_spec import action_kind, normalize_name
+from reci.action_spec import action_kind, action_local_name, normalize_name
 from reci.yaml_gen import load_yaml, load_yaml_string, scalar_source_text
 
 
@@ -83,13 +83,10 @@ def _auto_step_id(step_data: dict, *, index: int, job_id: str) -> str:
     Uses the action's last path segment (normalized) or ``step_{index}``.
     """
     if uses := step_data.get("uses"):
-        last = uses.split("@", 1)[0].rstrip("/").rsplit("/", 1)[-1]
-        if action_kind(uses) != "github":
-            # "docker://alpine:3.20", "./": GitHub takes letters, digits, "_" and "-" only
-            last = re.sub(r"[^A-Za-z0-9_-]+", "_", last).strip("_")
-            if not re.match(r"[A-Za-z_]", last):
-                return f"step_{index}"
-        return normalize_name(last)
+        name = action_local_name(uses)
+        if action_kind(uses) != "github" and not re.match(r"[a-z_]", name):
+            return f"step_{index}"  # "./", "docker://acme/7zip": no id GitHub accepts
+        return name
     return f"step_{index}"
 
 

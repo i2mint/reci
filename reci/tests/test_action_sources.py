@@ -2,6 +2,8 @@
 copies kept from earlier runs; and container images, which have none."""
 
 import logging
+import os
+import stat
 
 import httpx
 import pytest
@@ -131,7 +133,11 @@ def test_a_cache_that_cannot_be_written_does_not_stop_the_fetch(github, monkeypa
     assert action_spec_from_ref("acme/tools/build@v1").composite
 
 
-@pytest.mark.parametrize("text", ["[1, 2]", "a: [", ""])
+MALFORMED = ["[1, 2]", "a: [", "", "inputs: [size]", "inputs: {size: text}", "inputs: {1: {}}",
+             "outputs: box"]  # fmt: skip
+
+
+@pytest.mark.parametrize("text", MALFORMED)
 def test_a_file_that_is_no_action_is_an_error_and_not_kept(github, text):
     github.files[url("acme/tools/v1/build")] = text
     with pytest.raises(ActionFetchError):
@@ -230,3 +236,125 @@ def test_a_docker_ref_without_an_image_is_refused(project, capsys):
     with pytest.raises(SystemExit):
         cli.validate(recipe=str(project / "ci" / "recipe.yml"))
     assert "ACT002" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("text", [*(t.encode() for t in MALFORMED), "name: é".encode("latin-1")])
+def test_a_malformed_local_action_is_a_finding(project, capsys, text):
+    (project / "use" / "action.yaml").write_bytes(text)
+    with pytest.raises(SystemExit):
+        cli.validate(recipe=str(project / "ci" / "recipe.yml"))
+    cap = capsys.readouterr()
+    assert cap.out.count("ACT002") == 1 and "action.yaml" in cap.err
+
+
+def _validate(project, capsys, *steps):
+    text = "on: push\njobs:\n  t:\n    steps:\n" + "".join(f"      - {s}\n" for s in steps)
+    (project / "ci" / "recipe.yml").write_text(text)
+    with pytest.raises(SystemExit):
+        cli.validate(recipe=str(project / "ci" / "recipe.yml"))
+    return capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "uses", [".", "../use", "..", "docker:///", "docker://a b", "docker:// ", "nope", "//x"]
+)
+def test_what_github_does_not_take_is_refused(project, capsys, uses):
+    (project / "action.yml").write_text(ACTION)
+    assert "ACT002" in _validate(project, capsys, f"{{uses: '{uses}'}}")
+
+
+def test_a_bind_on_an_image_is_refused(project, capsys):
+    out = _validate(project, capsys, "{id: p, uses: ./.github/actions/pack, with: {size: '3'}}",
+                    "{uses: docker://alpine, bind: {args: box}}")  # fmt: skip
+    assert "ACT004" in out and "ACT002" not in out
+
+
+def test_the_root_is_the_nearest_repository_of_the_workflow(project, monkeypatch):
+    inner = project / "sub" / "module"
+    (inner / "deep").mkdir(parents=True)
+    assert cli._repo_root(str(inner / "deep" / "r.yml")) == project
+    (inner / ".git").write_text("gitdir: ../../.git/modules/module")  # a submodule's is a file
+    assert cli._repo_root(str(inner / "deep" / "r.yml")) == inner
+    assert cli._repo_root(str(project / "ci.yml"), str(inner / "r.yml")) == project
+    lone = project.parent / "lone.yml"
+    assert cli._repo_root(str(lone), str(inner / "r.yml")) == inner  # a preview elsewhere
+    assert str(cli._repo_root(str(lone))) == "."
+
+
+@pytest.mark.skipif(os.name == "nt", reason="needs symlinks")
+def test_a_linked_recipe_counts_where_the_link_is(project):
+    (project.parent / "shared.yml").write_text(RECIPE)
+    (project / "ci" / "linked.yml").symlink_to(project.parent / "shared.yml")
+    cli.validate(recipe=str(project / "ci" / "linked.yml"))
+
+
+def test_a_config_key_can_name_a_local_action(project):
+    (project / "ci" / "recipe.yml").write_text(
+        "on: push\njobs:\n  t:\n    steps: [{uses: ./.github/actions/pack/}]\n"
+    )
+    (project / "ci.toml").write_text('[tool.ci]\npack__size = "3"\n')
+    out = project / "ci.yml"
+    cli.compile(str(project / "ci" / "recipe.yml"), output=str(out), config_path=str(project / "ci.toml"))
+    assert "id: pack" in out.read_text() and "pack__size" in out.read_text()
+
+
+# ------------------------------------------------------------------ more on tokens and copies
+
+
+def test_gh_token_goes_first_and_an_unusable_one_is_skipped(github, monkeypatch):
+    github.private = True
+    monkeypatch.setenv("GITHUB_TOKEN", "second")
+    for first, sent in {"first\n": "first", "": "second", "é": "second", "a\nb": "second"}.items():
+        monkeypatch.setenv("GH_TOKEN", first)
+        action_spec_from_ref("acme/tools/build@v1")
+        assert github.asked[-1] == ("action.yml", f"Bearer {sent}")
+
+
+def test_a_token_that_cannot_read_it_is_named(github, monkeypatch):
+    monkeypatch.setenv("GH_TOKEN", "t0k")
+    with pytest.raises(ActionFetchError, match="the token in GH_TOKEN") as e:
+        fetch_action_yml("acme/tools/nope@v1")
+    assert "t0k" not in str(e.value)
+
+
+@pytest.mark.parametrize("answers", [(404, "down"), (429, 404), (503, 401), (404, 503)])
+def test_the_copy_serves_unless_every_request_was_answered(github, monkeypatch, answers):
+    action_spec_from_ref("acme/tools/build@v1")
+    monkeypatch.setenv("GH_TOKEN", "t0k")
+
+    def answer(url, *, headers=None, **kw):
+        status = answers[bool(headers)]
+        if status == "down":
+            raise httpx.ConnectError("no network")
+        return httpx.Response(status)
+
+    monkeypatch.setattr(httpx, "get", answer)
+    assert "size" in action_spec_from_ref("acme/tools/build@v1").inputs
+
+
+def test_a_damaged_copy_is_fetched_again(github):
+    ref = f"acme/tools/build@{SHA}"
+    action_spec_from_ref(ref)
+    (kept,) = action_cache_dir().iterdir()
+    kept.write_text("")
+    assert "size" in action_spec_from_ref(ref).inputs and kept.read_text() == ACTION
+
+
+def test_a_short_commit_is_no_full_one(github):
+    github.files[url(f"acme/tools/{SHA[:7]}/build")] = ACTION
+    for _ in range(2):
+        action_spec_from_ref(f"acme/tools/build@{SHA[:7]}")
+    assert len(github.asked) == 2
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX modes")
+def test_a_copy_is_for_its_owner_only(github):
+    action_spec_from_ref("acme/tools/build@v1")
+    (kept,) = action_cache_dir().iterdir()
+    assert stat.S_IMODE(kept.stat().st_mode) == 0o600
+    assert stat.S_IMODE(action_cache_dir().stat().st_mode) == 0o700
+
+
+def test_a_relative_cache_home_is_ignored(monkeypatch):
+    monkeypatch.setenv("XDG_CACHE_HOME", "cache")
+    assert action_cache_dir().is_absolute()
