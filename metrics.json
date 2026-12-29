@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 0.8865883350372314,
-  "commit_message": "A broken config file of any kind ends in one line; package.json is written as UTF-8; ACT004 also stops scaffold\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "535d334c7349346c9b1af5b0630df615c3207a2e",
+  "collection_duration_seconds": 0.9057600498199463,
+  "commit_message": "A .ci.yml that holds no mapping is not reci's; a key given twice in pyproject.toml ends in one line\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "a68722991cb75a78bb67c57c6d74ed148cc70118",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -12,35 +12,35 @@
     },
     "umpyre_stats": {
       "comment_lines": 166,
-      "comment_lines_ratio": 0.03946742748454589,
-      "docs_lines": 534,
-      "empty_lines": 758,
-      "empty_lines_ratio": 0.1802187351402758,
+      "comment_lines_ratio": 0.039234223587804304,
+      "docs_lines": 537,
+      "empty_lines": 760,
+      "empty_lines_ratio": 0.17962656582368233,
       "files_analyzed": 25,
-      "function_lines": 3097,
-      "function_lines_ratio": 0.7363290537327627,
-      "mean_lines_per_function": 16.650537634408604,
+      "function_lines": 3119,
+      "function_lines_ratio": 0.7371779721106122,
+      "mean_lines_per_function": 16.590425531914892,
       "num_classes": 21,
-      "num_functions": 186,
+      "num_functions": 188,
       "pypi_version": "0.0.41",
-      "total_lines": 4206
+      "total_lines": 4231
     },
     "wily": {
-      "cyclomatic_avg": 3.4528985507246377,
+      "cyclomatic_avg": 3.454219030520646,
       "files_analyzed": 44,
-      "maintainability_index": 59.83415989442676,
-      "total_loc": 8798
+      "maintainability_index": 59.62494936735266,
+      "total_loc": 8849
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-12-29T20:19:44Z",
+      "last_success_timestamp": "2026-12-29T20:29:50Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/i2mint/reci/actions/runs/52605478334",
+      "run_url": "https://github.com/i2mint/reci/actions/runs/52607255747",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-29T20:29:51.845957Z",
+  "timestamp": "2026-12-29T20:32:55.312139Z",
   "workflow_status": {}
 }

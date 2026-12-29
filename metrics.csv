@@ -1,36 +1,36 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-29T20:29:51.845957Z
-commit_sha,535d334c7349346c9b1af5b0630df615c3207a2e
-commit_message,"A broken config file of any kind ends in one line; package.json is written as UTF-8; ACT004 also stops scaffold
+timestamp,2026-12-29T20:32:55.312139Z
+commit_sha,a68722991cb75a78bb67c57c6d74ed148cc70118
+commit_message,"A .ci.yml that holds no mapping is not reci's; a key given twice in pyproject.toml ends in one line
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
-metrics.umpyre_stats.num_functions,186
+metrics.umpyre_stats.num_functions,188
 metrics.umpyre_stats.num_classes,21
-metrics.umpyre_stats.total_lines,4206
-metrics.umpyre_stats.empty_lines,758
+metrics.umpyre_stats.total_lines,4231
+metrics.umpyre_stats.empty_lines,760
 metrics.umpyre_stats.comment_lines,166
-metrics.umpyre_stats.docs_lines,534
-metrics.umpyre_stats.function_lines,3097
-metrics.umpyre_stats.empty_lines_ratio,0.1802187351402758
-metrics.umpyre_stats.comment_lines_ratio,0.03946742748454589
-metrics.umpyre_stats.function_lines_ratio,0.7363290537327627
-metrics.umpyre_stats.mean_lines_per_function,16.650537634408604
+metrics.umpyre_stats.docs_lines,537
+metrics.umpyre_stats.function_lines,3119
+metrics.umpyre_stats.empty_lines_ratio,0.17962656582368233
+metrics.umpyre_stats.comment_lines_ratio,0.039234223587804304
+metrics.umpyre_stats.function_lines_ratio,0.7371779721106122
+metrics.umpyre_stats.mean_lines_per_function,16.590425531914892
 metrics.umpyre_stats.files_analyzed,25
 metrics.umpyre_stats.pypi_version,0.0.41
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-29T20:19:44Z
+metrics.workflow_status.last_success_timestamp,2026-12-29T20:29:50Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/52605478334
+metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/52607255747
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,3.4528985507246377
-metrics.wily.maintainability_index,59.83415989442676
-metrics.wily.total_loc,8798
+metrics.wily.cyclomatic_avg,3.454219030520646
+metrics.wily.maintainability_index,59.62494936735266
+metrics.wily.total_loc,8849
 metrics.wily.files_analyzed,44
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.8865883350372314
+collection_duration_seconds,0.9057600498199463
