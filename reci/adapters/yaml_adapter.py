@@ -21,11 +21,11 @@ class YamlAdapter:
             raise ValueError(" ".join(str(e).split())) from e
 
     def holds_config(self, path: str) -> bool:
-        """Whether ``path`` can be reci's: False for a list or a text. A file that is not
-        valid YAML can, and :meth:`read` says what is wrong with it."""
+        """Whether ``path`` can be reci's: False for a list or a text. A file that
+        cannot be read can, and :meth:`read` says what is wrong with it."""
         try:
             data = self._load(path)
-        except ValueError:
+        except (OSError, ValueError):
             return True
         return data is None or isinstance(data, dict)
 

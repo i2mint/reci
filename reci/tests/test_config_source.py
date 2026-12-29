@@ -139,6 +139,15 @@ def test_a_folder_in_place_of_the_config_file_ends_in_one_line(project, capsys):
     assert "error: cannot read the config file ci.toml" in capsys.readouterr().err
 
 
+@pytest.mark.parametrize("command", [cli.compile, cli.scaffold])
+def test_a_ci_yml_that_was_found_and_cannot_be_opened_ends_in_one_line(project, capsys, command):
+    (project / ".ci.yml").mkdir()
+    with pytest.raises(SystemExit) as e:
+        command("recipe.yml", output="ci.yml")
+    assert e.value.code == 1
+    assert "error: cannot read the config file .ci.yml" in capsys.readouterr().err
+
+
 @pytest.mark.parametrize("ci", ["false", "0", '""', "[]", "null"])
 def test_an_empty_ci_in_package_json_is_no_config(project, ci):
     (project / "package.json").write_text(f'{{"ci": {ci}}}')
