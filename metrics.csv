@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-29T20:19:45.284601Z
+timestamp,2026-12-29T20:19:47.458378Z
 commit_sha,eb42b1714ba2f9341dc8aaf2912c12d33e47c0db
 commit_message,"Malformed actions and config files end cleanly; only ./path is local; ACT004: bind on an image
 
@@ -33,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.96014404296875
+collection_duration_seconds,0.9036333560943604

@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 0.9036333560943604,
+  "commit_message": "Malformed actions and config files end cleanly; only ./path is local; ACT004: bind on an image\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "eb42b1714ba2f9341dc8aaf2912c12d33e47c0db",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 165,
+      "comment_lines_ratio": 0.039407690470503944,
+      "docs_lines": 532,
+      "empty_lines": 755,
+      "empty_lines_ratio": 0.18032003821351802,
+      "files_analyzed": 25,
+      "function_lines": 3083,
+      "function_lines_ratio": 0.7363267255791737,
+      "mean_lines_per_function": 16.5752688172043,
+      "num_classes": 21,
+      "num_functions": 186,
+      "pypi_version": "0.0.41",
+      "total_lines": 4187
+    },
+    "wily": {
+      "cyclomatic_avg": 3.448529411764706,
+      "files_analyzed": 44,
+      "maintainability_index": 59.65554778270564,
+      "total_loc": 8682
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-29T19:55:13Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/52601141022",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-29T20:19:47.458378Z",
+  "workflow_status": {}
+}
