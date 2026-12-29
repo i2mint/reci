@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 0.9036333560943604,
-  "commit_message": "Malformed actions and config files end cleanly; only ./path is local; ACT004: bind on an image\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
-  "commit_sha": "eb42b1714ba2f9341dc8aaf2912c12d33e47c0db",
+  "collection_duration_seconds": 1.1723651885986328,
+  "commit_message": "Merge 535d334c7349346c9b1af5b0630df615c3207a2e into 5074abb6df0812cbed5f963c02227eb4349dd948",
+  "commit_sha": "d1aab60c148d1f276aabdad645c5949d84946bf0",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,36 +11,36 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 165,
-      "comment_lines_ratio": 0.039407690470503944,
-      "docs_lines": 532,
-      "empty_lines": 755,
-      "empty_lines_ratio": 0.18032003821351802,
+      "comment_lines": 166,
+      "comment_lines_ratio": 0.03946742748454589,
+      "docs_lines": 534,
+      "empty_lines": 758,
+      "empty_lines_ratio": 0.1802187351402758,
       "files_analyzed": 25,
-      "function_lines": 3083,
-      "function_lines_ratio": 0.7363267255791737,
-      "mean_lines_per_function": 16.5752688172043,
+      "function_lines": 3097,
+      "function_lines_ratio": 0.7363290537327627,
+      "mean_lines_per_function": 16.650537634408604,
       "num_classes": 21,
       "num_functions": 186,
       "pypi_version": "0.0.41",
-      "total_lines": 4187
+      "total_lines": 4206
     },
     "wily": {
-      "cyclomatic_avg": 3.448529411764706,
+      "cyclomatic_avg": 3.4528985507246377,
       "files_analyzed": 44,
-      "maintainability_index": 59.65554778270564,
-      "total_loc": 8682
+      "maintainability_index": 59.83415989442676,
+      "total_loc": 8798
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-12-29T19:55:13Z",
+      "last_success_timestamp": "2026-12-29T20:19:44Z",
       "recent_failure_count": 0,
-      "run_url": "https://github.com/i2mint/reci/actions/runs/52601141022",
+      "run_url": "https://github.com/i2mint/reci/actions/runs/52605478334",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-29T20:19:47.458378Z",
+  "timestamp": "2026-12-29T20:29:38.531003Z",
   "workflow_status": {}
 }
