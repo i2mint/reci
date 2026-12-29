@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 import tomlkit
+from tomlkit.exceptions import TOMLKitError
 
 from reci.adapters._flat import flatten as _flatten, merge_flat
 
@@ -17,11 +18,14 @@ class PyprojectTomlAdapter:
     _section_path: tuple[str, ...] = ("tool", "ci")
 
     def read(self, path: str) -> dict[str, Any]:
-        with open(path) as f:
-            doc = tomlkit.load(f)
+        try:
+            with open(path) as f:
+                doc = tomlkit.load(f)
+        except TOMLKitError as e:  # a key given twice is no ValueError
+            raise ValueError(str(e)) from e
         section = doc
         for key in self._section_path:
-            section = section.get(key) or {}
+            section = section.get(key, {})
             if not isinstance(section, Mapping):
                 raise ValueError(f"'{key}' of [{'.'.join(self._section_path)}] is not a table")
         return _flatten(dict(section))

@@ -92,7 +92,8 @@ BROKEN_YAML = ["a: [", "a: 1\na: 2\n", "a:\n\tb: 1\n", "a: 1\n---\nb: 2\n"]
 @pytest.mark.parametrize(
     "name, text",
     [(".ci.yml", text) for text in BROKEN_YAML]
-    + [("pyproject.toml", t) for t in ("[tool]\nci = 5\n", "tool = 5\n", "[tool\n")]
+    + [("pyproject.toml", t) for t in ("[tool]\nci = 5\n", "[tool]\nci = false\n", "tool = 5\n", "[tool\n",
+                                      '[tool.ci]\na = "1"\na = "2"\n')]
     + [("package.json", "{"), ("package.json", '{"ci": "npm test"}')],
 )
 @pytest.mark.parametrize("command", [cli.compile, cli.scaffold])
@@ -104,6 +105,31 @@ def test_a_config_file_that_cannot_be_read_ends_in_one_line(project, capsys, nam
     (line,) = [l for l in capsys.readouterr().err.splitlines() if l.startswith("error")]
     assert f"cannot read the config file {name}" in line
     assert (project / name).read_text() == text and not (project / "ci.yml").exists()
+
+
+def test_a_list_in_a_ci_yml_that_was_found_is_not_overwritten(project):
+    (project / ".ci.yml").write_text("- lint\n- test\n")
+    assert detect_adapter(".") is None
+    cli.scaffold("recipe.yml", output="ci.yml")  # into a pyproject.toml, as without one
+    assert (project / ".ci.yml").read_text() == "- lint\n- test\n"
+    assert "node_version" in (project / "pyproject.toml").read_text()
+
+
+@pytest.mark.parametrize("text", BROKEN_YAML)
+def test_a_broken_ci_yml_that_was_found_is_said_and_kept(project, capsys, text):
+    (project / ".ci.yml").write_text(text)
+    with pytest.raises(SystemExit):
+        cli.scaffold("recipe.yml", output="ci.yml")
+    assert "error: cannot read the config file .ci.yml" in capsys.readouterr().err
+    assert (project / ".ci.yml").read_text() == text
+
+
+@pytest.mark.parametrize("text", ["# our notes\n", "# our notes\n---\n", "# our notes"])
+def test_the_comments_of_an_empty_ci_yml_stay(project, text):
+    (project / ".ci.yml").write_text(text)
+    cli.scaffold("recipe.yml", output="ci.yml")
+    assert (project / ".ci.yml").read_text().startswith("# our notes\nnode_version: ")
+    assert cli._load_config() == {"node_version": "<REQUIRED: node_version>"}
 
 
 def test_a_folder_in_place_of_the_config_file_ends_in_one_line(project, capsys):
