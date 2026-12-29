@@ -33,7 +33,7 @@ def detect_adapter(project_root: str) -> ConfigAdapter | None:
     """Auto-detect the config adapter from project files.
 
     A ``package.json`` without a ``"ci"`` mapping comes after ``.ci.yml``; one that cannot be
-    read, or whose ``"ci"`` is something else, is not reci's and is passed over.
+    read, or whose ``"ci"`` is a text or a list, is not reci's and is passed over.
     """
     root = Path(project_root)
     if (root / "pyproject.toml").exists():

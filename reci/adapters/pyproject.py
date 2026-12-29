@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +21,9 @@ class PyprojectTomlAdapter:
             doc = tomlkit.load(f)
         section = doc
         for key in self._section_path:
-            section = section.get(key, {})
+            section = section.get(key) or {}
+            if not isinstance(section, Mapping):
+                raise ValueError(f"'{key}' of [{'.'.join(self._section_path)}] is not a table")
         return _flatten(dict(section))
 
     def write(self, path: str, config: dict[str, Any]) -> None:

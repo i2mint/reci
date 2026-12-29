@@ -168,7 +168,7 @@ def action_kind(ref: str) -> str:
     """
     if _IMAGE.fullmatch(ref):
         return "docker"
-    if ref.startswith("./"):  # GitHub takes no other spelling, "../out" or "." included
+    if ref.startswith("./"):  # as GitHub documents it; "../out" and "." are not
         return "local"
     return "github"
 

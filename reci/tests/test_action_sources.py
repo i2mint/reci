@@ -221,6 +221,8 @@ def test_inspect_ends_cleanly_when_there_is_nothing_to_show(github, capsys):
         ("./", "step_0"),
         ("./tools/run-it/", "run_it"),
         ("actions/checkout@v4", "checkout"),
+        ("acme/build.tool@v1", "build.tool"),  # as before; GitHub wants an id: for these
+        ("acme/7zip@v1", "7zip"),
     ],
 )
 def test_the_id_of_a_step_without_one(uses, step_id):
@@ -267,6 +269,51 @@ def test_a_bind_on_an_image_is_refused(project, capsys):
     out = _validate(project, capsys, "{id: p, uses: ./.github/actions/pack, with: {size: '3'}}",
                     "{uses: docker://alpine, bind: {args: box}}")  # fmt: skip
     assert "ACT004" in out and "ACT002" not in out
+
+
+def test_scaffold_refuses_a_bind_on_an_image_too(project, capsys):
+    recipe = project / "ci" / "recipe.yml"
+    recipe.write_text(
+        "on: push\njobs:\n  t:\n    steps: [{uses: docker://alpine, bind: {args: box}}]\n"
+    )
+    config, out = project / "ci.toml", project / "ci.yml"
+    with pytest.raises(SystemExit):
+        cli.scaffold(str(recipe), output=str(out), config_path=str(config))
+    assert "ACT004" in capsys.readouterr().err
+    assert not out.exists() and not config.exists()
+
+
+@pytest.mark.parametrize("command", [cli.compile, cli.scaffold])
+def test_local_actions_are_those_of_the_repository_of_the_workflow(project, command):
+    other = project.parent / "other"  # holds the recipe, and a "use" of its own
+    for name, text in {
+        ".git/HEAD": "",
+        "use/action.yml": "inputs: {other: {required: true}}\n",
+        "recipe.yml": "on: push\njobs:\n  t:\n    steps: [{uses: ./use}]\n",
+        "ci.toml": '[tool.ci]\nwhat = "a"\nother = "b"\n',
+    }.items():
+        (other / name).parent.mkdir(parents=True, exist_ok=True)
+        (other / name).write_text(text)
+    out = project / "ci.yml"
+    command(str(other / "recipe.yml"), output=str(out), config_path=str(other / "ci.toml"))
+    text = out.read_text()
+    assert "needs.setup.outputs.what" in text and "needs.setup.outputs.other" not in text
+
+
+@pytest.mark.parametrize(
+    "text", ["inputs:\noutputs:\nruns: {}\n", "inputs: {what: }\noutputs: {box: }\n"]
+)
+def test_an_action_may_leave_its_declarations_empty(project, text):
+    (project / "use" / "action.yaml").write_text(text)
+    spec = action_spec_from_ref("./use", root=project)
+    assert list(spec.inputs) == (["what"] if "what" in text else [])
+
+
+def test_a_path_with_dots_is_in_the_repository_it_leads_to(project, monkeypatch):
+    monkeypatch.chdir(project)
+    recipe = str(project / "ci" / "recipe.yml")
+    assert cli._repo_root("../elsewhere/ci.yml", "../elsewhere/r.yml") == cli.Path(".")
+    assert cli._repo_root("../elsewhere/ci.yml", recipe) == project
 
 
 def test_the_root_is_the_nearest_repository_of_the_workflow(project, monkeypatch):

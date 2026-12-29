@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -58,7 +59,7 @@ def _read_or_exit(adapter, path: str) -> dict[str, Any]:
     """``adapter.read``, turning a file that cannot be read into a clean exit."""
     try:
         return adapter.read(path)
-    except (OSError, ValueError) as e:  # what json and tomllib raise are ValueErrors
+    except (OSError, ValueError) as e:  # what the adapters raise for a malformed file
         print(f"error: cannot read the config file {path}: {e}", file=sys.stderr)
         sys.exit(1)
 
@@ -68,7 +69,8 @@ def _repo_root(*paths: str) -> Path:
     folder. GitHub resolves ``uses: ./path`` in the repository of the workflow, so its path
     goes first where it is known."""
     for path in paths:
-        folder = Path(path).absolute().parent  # not resolve(): a link counts where it is
+        # not resolve(): a link counts where it is; abspath() takes out the ".."
+        folder = Path(os.path.abspath(path)).parent
         for parent in (folder, *folder.parents):
             if (parent / ".git").exists():  # a file, in a worktree or a submodule
                 return parent

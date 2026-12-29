@@ -184,7 +184,7 @@ Read CI config from your project file of choice:
 | `package-json` | `"ci"` key | json |
 | `yaml` | `.ci.yml` | ruamel.yaml |
 
-Without `--config-adapter`, the file decides: the one `--config-path` names, else the first of `pyproject.toml`, a `package.json` with a `"ci"` mapping, `.ci.yml` and any other `package.json` (unless its `"ci"` is something else) in the current folder. The command says on stderr which file it read, or that there is none. `[tool.wads.ci]` is read only with `--config-adapter wads`.
+Without `--config-adapter`, the file decides: the one `--config-path` names, else the first of `pyproject.toml`, a `package.json` with a `"ci"` mapping, `.ci.yml` and any other `package.json` (unless its `"ci"` is a text or a list) in the current folder. The command says on stderr which file it read, or that there is none. `[tool.wads.ci]` is read only with `--config-adapter wads`.
 
 ## Where actions are read from
 

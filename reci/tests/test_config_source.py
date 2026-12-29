@@ -84,3 +84,53 @@ def test_a_package_json_without_ci_comes_after_a_ci_yml(project):
     assert type(detect_adapter(".")).__name__ == "PackageJsonAdapter"
     (project / ".ci.yml").write_text("node_version: '22'\n")
     assert type(detect_adapter(".")).__name__ == "YamlAdapter"
+
+
+BROKEN_YAML = ["a: [", "a: 1\na: 2\n", "a:\n\tb: 1\n", "a: 1\n---\nb: 2\n"]
+
+
+@pytest.mark.parametrize(
+    "name, text",
+    [(".ci.yml", text) for text in BROKEN_YAML]
+    + [("pyproject.toml", t) for t in ("[tool]\nci = 5\n", "tool = 5\n", "[tool\n")]
+    + [("package.json", "{"), ("package.json", '{"ci": "npm test"}')],
+)
+@pytest.mark.parametrize("command", [cli.compile, cli.scaffold])
+def test_a_config_file_that_cannot_be_read_ends_in_one_line(project, capsys, name, text, command):
+    (project / name).write_text(text)
+    with pytest.raises(SystemExit) as e:
+        command("recipe.yml", output="ci.yml", config_path=name)
+    assert e.value.code == 1
+    (line,) = [l for l in capsys.readouterr().err.splitlines() if l.startswith("error")]
+    assert f"cannot read the config file {name}" in line
+    assert (project / name).read_text() == text and not (project / "ci.yml").exists()
+
+
+def test_a_folder_in_place_of_the_config_file_ends_in_one_line(project, capsys):
+    (project / "ci.toml").mkdir()
+    with pytest.raises(SystemExit):
+        cli._load_config(config_path="ci.toml")
+    assert "error: cannot read the config file ci.toml" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("ci", ["false", "0", '""', "[]", "null"])
+def test_an_empty_ci_in_package_json_is_no_config(project, ci):
+    (project / "package.json").write_text(f'{{"ci": {ci}}}')
+    assert cli._load_config(config_adapter="package-json") == {}
+    cli.scaffold("recipe.yml", output="ci.yml", config_adapter="package-json")
+    written = json.loads((project / "package.json").read_text())
+    assert written["ci"] == {"node_version": "<REQUIRED: node_version>"}
+
+
+def test_package_json_is_utf_8_whatever_the_locale(project, monkeypatch):
+    def open_cp1252(path, mode="r", encoding="cp1252"):  # what Windows does by default
+        return open(path, mode, encoding=encoding)
+
+    monkeypatch.setattr("reci.adapters.package_json.open", open_cp1252, raising=False)
+    path = project / "package.json"
+    path.write_text('{"author": "Zoë", "ci": {"title": "é"}}', encoding="utf-8")
+    adapter = get_adapter("package-json")
+    assert adapter.read(str(path)) == {"title": "é"}
+    adapter.write(str(path), {"title": "è"})
+    written = json.loads(path.read_text(encoding="utf-8"))
+    assert written == {"author": "Zoë", "ci": {"title": "è"}}

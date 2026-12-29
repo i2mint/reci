@@ -31,15 +31,6 @@ def check_action_not_found(graph, config: dict[str, Any]) -> Iterable[Finding]:
 @register_rule("ACT004")
 def check_bind_on_image(graph, config: dict[str, Any]) -> Iterable[Finding]:
     """``bind:`` on a ``docker://`` step, which declares no inputs to bind."""
-    for node in graph.nodes():
-        if node.ref and node.bind and action_kind(node.ref) == "docker":
-            yield Finding(
-                rule_id="ACT004",
-                severity=Severity.ERROR,
-                message=(
-                    f"'{node.key}' runs the image '{node.ref}', which declares no inputs, "
-                    "so 'bind:' does nothing. Pass a value with 'with:' instead, such as "
-                    "args: ${{ steps.<id>.outputs.<name> }}"
-                ),
-                location=node.key,
-            )
+    from reci.validation.rules.dag import _recipe_problems
+
+    yield from _recipe_problems(graph, config, "ACT004")
