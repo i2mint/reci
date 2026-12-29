@@ -27,7 +27,9 @@ class PyprojectTomlAdapter:
         for key in self._section_path:
             section = section.get(key, {})
             if not isinstance(section, Mapping):
-                raise ValueError(f"'{key}' of [{'.'.join(self._section_path)}] is not a table")
+                raise ValueError(
+                    f"'{key}' of [{'.'.join(self._section_path)}] is not a table"
+                )
         return _flatten(dict(section))
 
     def write(self, path: str, config: dict[str, Any]) -> None:

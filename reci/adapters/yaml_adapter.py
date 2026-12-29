@@ -38,7 +38,9 @@ class YamlAdapter:
     def write(self, path: str, config: dict[str, Any]) -> None:
         existing = self._load(path) if Path(path).exists() else {}
         comments: list[str] = []
-        if existing is None:  # an empty file; ruamel keeps the comments of a mapping only
+        if (
+            existing is None
+        ):  # an empty file; ruamel keeps the comments of a mapping only
             lines = Path(path).read_text().splitlines()
             comments = [line + "\n" for line in lines if line.lstrip().startswith("#")]
         data = existing if isinstance(existing, dict) else {}

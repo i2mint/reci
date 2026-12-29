@@ -338,9 +338,7 @@ def read_local_action_yml(ref: str, *, root: str | os.PathLike = ".") -> dict:
     )
 
 
-def action_spec_from_ref(
-    ref: str, *, root: str | os.PathLike = "."
-) -> ActionSpec:
+def action_spec_from_ref(ref: str, *, root: str | os.PathLike = ".") -> ActionSpec:
     """The :class:`ActionSpec` of a ``uses:`` value: fetched from GitHub, or read from the
     repository at ``root`` when it is a local action (``./path``)."""
     kind = action_kind(ref)
