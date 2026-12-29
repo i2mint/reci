@@ -1,36 +1,36 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:16:26.917167Z
-commit_sha,1cc648f8272e08eee771b447f11b8aba5a3e0df8
-commit_message,"DAG002 is a warning: steps of a job may share an output name (#74)
+timestamp,2026-12-29T19:54:57.060432Z
+commit_sha,c71a4ced859c70305bd97e3cd176964e3aefe708
+commit_message,"Read local, container and private actions; keep fetched ones; say which config file is used
 
-DAG002 (steps of a job with an output of the same name) is a warning, so such a job compiles."
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
-metrics.umpyre_stats.num_functions,171
+metrics.umpyre_stats.num_functions,182
 metrics.umpyre_stats.num_classes,21
-metrics.umpyre_stats.total_lines,3918
-metrics.umpyre_stats.empty_lines,718
-metrics.umpyre_stats.comment_lines,161
-metrics.umpyre_stats.docs_lines,487
-metrics.umpyre_stats.function_lines,2873
-metrics.umpyre_stats.empty_lines_ratio,0.183256763654926
-metrics.umpyre_stats.comment_lines_ratio,0.04109239407861154
-metrics.umpyre_stats.function_lines_ratio,0.7332822868810618
-metrics.umpyre_stats.mean_lines_per_function,16.801169590643276
+metrics.umpyre_stats.total_lines,4103
+metrics.umpyre_stats.empty_lines,747
+metrics.umpyre_stats.comment_lines,166
+metrics.umpyre_stats.docs_lines,516
+metrics.umpyre_stats.function_lines,3008
+metrics.umpyre_stats.empty_lines_ratio,0.18206190592249574
+metrics.umpyre_stats.comment_lines_ratio,0.040458201316110165
+metrics.umpyre_stats.function_lines_ratio,0.7331221057762612
+metrics.umpyre_stats.mean_lines_per_function,16.52747252747253
 metrics.umpyre_stats.files_analyzed,25
-metrics.umpyre_stats.pypi_version,0.0.40
+metrics.umpyre_stats.pypi_version,0.0.41
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T17:15:29Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T17:18:40Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51391746960
+metrics.workflow_status.run_url,https://github.com/i2mint/reci/actions/runs/51392383626
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,3.4031620553359683
-metrics.wily.maintainability_index,60.50723702005681
-metrics.wily.total_loc,7959
-metrics.wily.files_analyzed,42
+metrics.wily.cyclomatic_avg,3.4389312977099236
+metrics.wily.maintainability_index,60.46932160185036
+metrics.wily.total_loc,8448
+metrics.wily.files_analyzed,44
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.2210712432861328
+collection_duration_seconds,1.040069818496704
