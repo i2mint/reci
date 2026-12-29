@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 0.7696952819824219,
+  "collection_duration_seconds": 0.8472366333007812,
   "commit_message": "Read local actions from disk, let images pass, reach private actions, choose the config by the files (#78)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "3bc3aac2bc85e25bf0a2183a3d48122b195940e3",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-29T20:36:47.996225Z",
+  "timestamp": "2026-12-29T20:36:52.108384Z",
   "workflow_status": {}
 }

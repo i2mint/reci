@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-29T20:36:47.996225Z
+timestamp,2026-12-29T20:36:52.108384Z
 commit_sha,3bc3aac2bc85e25bf0a2183a3d48122b195940e3
 commit_message,"Read local actions from disk, let images pass, reach private actions, choose the config by the files (#78)
 
@@ -33,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,0.7696952819824219
+collection_duration_seconds,0.8472366333007812
