@@ -21,7 +21,7 @@ Run all registered rules and return a merged report.
 
 ### Modules
 
-| [`action`](reci.validation.rules.action.html.md#module-reci.validation.rules.action)             | Action metadata validation rules (ACT002).                      |
+| [`action`](reci.validation.rules.action.html.md#module-reci.validation.rules.action)             | Action metadata validation rules (ACT002, ACT004).              |
 |---------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
 | [`config_rules`](reci.validation.rules.config_rules.html.md#module-reci.validation.rules.config_rules) | Config validation rules (CONF001, CONF003–CONF008).             |
 | [`dag`](reci.validation.rules.dag.html.md#module-reci.validation.rules.dag)                   | DAG structure validation rules (DAG001, DAG002, DAG004–DAG007). |

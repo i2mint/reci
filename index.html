@@ -360,7 +360,11 @@ and other tools, see the standard’s
 </tr>
 <tr class="row-odd"><td><p>ACT002</p></td>
 <td><p>Action</p></td>
-<td><p>Referenced action not found</p></td>
+<td><p>Referenced action not found (never for a <code class="docutils literal notranslate"><span class="pre">docker://</span></code> image, which has no contract)</p></td>
+</tr>
+<tr class="row-even"><td><p>ACT004</p></td>
+<td><p>Action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">bind:</span></code> on a <code class="docutils literal notranslate"><span class="pre">docker://</span></code> step: an image declares no inputs to bind</p></td>
 </tr>
 </tbody>
 </table>
@@ -395,6 +399,29 @@ and other tools, see the standard’s
 </tr>
 </tbody>
 </table>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--config-adapter</span></code>, the file decides: the one <code class="docutils literal notranslate"><span class="pre">--config-path</span></code> names, else the first of <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, a <code class="docutils literal notranslate"><span class="pre">package.json</span></code> with a <code class="docutils literal notranslate"><span class="pre">"ci"</span></code> mapping, <code class="docutils literal notranslate"><span class="pre">.ci.yml</span></code> and any other <code class="docutils literal notranslate"><span class="pre">package.json</span></code> (unless what they hold for reci is no mapping) in the current folder. The command says on stderr which file it read, or that there is none. <code class="docutils literal notranslate"><span class="pre">[tool.wads.ci]</span></code> is read only with <code class="docutils literal notranslate"><span class="pre">--config-adapter</span> <span class="pre">wads</span></code>.</p>
+</section>
+<section id="where-actions-are-read-from">
+<h2>Where actions are read from<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#where-actions-are-read-from" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#where-actions-are-read-from'">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">uses:</span></code></p></th>
+<th class="head"><p>Contract read from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">owner/repo/path@ref</span></code></p></td>
+<td><p>GitHub. A private repository needs a token in <code class="docutils literal notranslate"><span class="pre">GH_TOKEN</span></code> or <code class="docutils literal notranslate"><span class="pre">GITHUB_TOKEN</span></code>, sent only when the file cannot be read without one</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">./path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">action.yml</span></code> on disk, in the repository that holds the workflow (<code class="docutils literal notranslate"><span class="pre">validate</span></code>: the recipe)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docker://image</span></code></p></td>
+<td><p>none: an image declares no inputs or outputs</p></td>
+</tr>
+</tbody>
+</table>
+<p>Fetched files are kept in <code class="docutils literal notranslate"><span class="pre">~/.cache/reci/actions</span></code> (<code class="docutils literal notranslate"><span class="pre">$XDG_CACHE_HOME</span></code>, or <code class="docutils literal notranslate"><span class="pre">%LOCALAPPDATA%</span></code> on Windows). An action pinned to a full commit SHA is fetched once. A tag or a branch is fetched at each run, and its last copy serves, with a warning, when GitHub cannot be reached.</p>
 </section>
 <section id="the-recipe-format">
 <h2>The recipe format<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#the-recipe-format" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#the-recipe-format'">¶</a></h2>
@@ -431,7 +458,7 @@ and other tools, see the standard’s
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 17:17 UTC from <a href="https://github.com/i2mint/reci/commit/5074abb6df0812cbed5f963c02227eb4349dd948">5074abb</a> (main) · reci 0.0.41 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-29 20:37 UTC from <a href="https://github.com/i2mint/reci/commit/9f0a89b7d3ccd354b0795bc51985542b96c8e81a">9f0a89b</a> (main) · reci 0.0.42 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
@@ -446,6 +473,7 @@ and other tools, see the standard’s
 <li><a :data-current="activeSection === '#five-level-input-resolution'" class="reference internal" href="#five-level-input-resolution">Five-level input resolution</a></li>
 <li><a :data-current="activeSection === '#validation'" class="reference internal" href="#validation">Validation</a></li>
 <li><a :data-current="activeSection === '#config-adapters'" class="reference internal" href="#config-adapters">Config adapters</a></li>
+<li><a :data-current="activeSection === '#where-actions-are-read-from'" class="reference internal" href="#where-actions-are-read-from">Where actions are read from</a></li>
 <li><a :data-current="activeSection === '#the-recipe-format'" class="reference internal" href="#the-recipe-format">The recipe format</a></li>
 </ul>
 </div>
@@ -460,7 +488,7 @@ and other tools, see the standard’s
 </div>
 </footer>
 </div>
-<script src="_static/documentation_options.js?v=20c5f126"></script>
+<script src="_static/documentation_options.js?v=173d7b4c"></script>
 <script src="_static/doctools.js?v=fd6eb6e6"></script>
 <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="_static/clipboard.min.js?v=a7894cd8"></script>

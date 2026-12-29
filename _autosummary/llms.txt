@@ -21,7 +21,7 @@
 - [reci.validation.formatters](reci.validation.formatters.html.md): Output formatters for validation reports.
 - [reci.validation.report](reci.validation.report.html.md): Core validation data structures.
 - [reci.validation.rules](reci.validation.rules.html.md): Validation rule registry and runner.
-- [reci.validation.rules.action](reci.validation.rules.action.html.md): Action metadata validation rules (ACT002).
+- [reci.validation.rules.action](reci.validation.rules.action.html.md): Action metadata validation rules (ACT002, ACT004).
 - [reci.validation.rules.config_rules](reci.validation.rules.config_rules.html.md): Config validation rules (CONF001, CONF003–CONF008).
 - [reci.validation.rules.dag](reci.validation.rules.dag.html.md): DAG structure validation rules (DAG001, DAG002, DAG004–DAG007).
 - [reci.validation.rules.flow](reci.validation.rules.flow.html.md): Data-flow validation rules (FLOW001, FLOW002, FLOW004–FLOW007).

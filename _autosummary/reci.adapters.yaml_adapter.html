@@ -139,12 +139,26 @@
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">reci.adapters.yaml_adapter.</span></span><span class="sig-name descname"><span class="pre">YamlAdapter</span></span><a class="reference internal" href="../_modules/reci/adapters/yaml_adapter.html#YamlAdapter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#reci.adapters.yaml_adapter.YamlAdapter" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#reci.adapters.yaml_adapter.YamlAdapter'">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></p>
 <p>Read/write CI config from a <code class="docutils literal notranslate"><span class="pre">.ci.yml</span></code> file.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="reci.adapters.yaml_adapter.YamlAdapter.holds_config">
+<span class="sig-name descname"><span class="pre">holds_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/reci/adapters/yaml_adapter.html#YamlAdapter.holds_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#reci.adapters.yaml_adapter.YamlAdapter.holds_config" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#reci.adapters.yaml_adapter.YamlAdapter.holds_config'">¶</a></dt>
+<dd><p>Whether <code class="docutils literal notranslate"><span class="pre">path</span></code> can be reci’s: False for a list or a text. A file that
+cannot be read can, and <code class="xref py py-meth docutils literal notranslate"><span class="pre">read()</span></code> says what is wrong with it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></p>
+</dd>
+</dl>
+</dd></dl>
 </dd></dl>
 </section>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
-<li><a :data-current="activeSection === '#reci.adapters.yaml_adapter.YamlAdapter'" class="reference internal" href="#reci.adapters.yaml_adapter.YamlAdapter"><code class="docutils literal notranslate"><span class="pre">YamlAdapter</span></code></a></li>
+<li><a :data-current="activeSection === '#reci.adapters.yaml_adapter.YamlAdapter'" class="reference internal" href="#reci.adapters.yaml_adapter.YamlAdapter"><code class="docutils literal notranslate"><span class="pre">YamlAdapter</span></code></a><ul>
+<li><a :data-current="activeSection === '#reci.adapters.yaml_adapter.YamlAdapter.holds_config'" class="reference internal" href="#reci.adapters.yaml_adapter.YamlAdapter.holds_config"><code class="docutils literal notranslate"><span class="pre">YamlAdapter.holds_config()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </div>
 </aside>
@@ -158,7 +172,7 @@
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=20c5f126"></script>
+<script src="../_static/documentation_options.js?v=173d7b4c"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

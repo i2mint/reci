@@ -9,4 +9,5 @@ reci.validation.rules.action
    .. autosummary::
    
       check_action_not_found
+      check_bind_on_image
    

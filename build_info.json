@@ -1,38 +1,38 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-23T17:17:44Z",
+  "built_at": "2026-12-29T20:37:48Z",
   "package": {
     "name": "reci",
-    "version": "0.0.41",
+    "version": "0.0.42",
     "display_name": "reci",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "5074abb6df0812cbed5f963c02227eb4349dd948",
-    "short_commit": "5074abb",
+    "commit": "9f0a89b7d3ccd354b0795bc51985542b96c8e81a",
+    "short_commit": "9f0a89b",
     "branch": "main",
     "tags": [
-      "0.0.41"
+      "0.0.42"
     ],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/reci",
-    "commit_url": "https://github.com/i2mint/reci/commit/5074abb6df0812cbed5f963c02227eb4349dd948",
+    "commit_url": "https://github.com/i2mint/reci/commit/9f0a89b7d3ccd354b0795bc51985542b96c8e81a",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/reci",
-    "sha": "1cc648f8272e08eee771b447f11b8aba5a3e0df8",
+    "sha": "3bc3aac2bc85e25bf0a2183a3d48122b195940e3",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51391879283",
-    "run_url": "https://github.com/i2mint/reci/actions/runs/51391879283",
+    "run_id": "52608515377",
+    "run_url": "https://github.com/i2mint/reci/actions/runs/52608515377",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.31",
+    "epythet": "0.2.36",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -58,20 +58,18 @@
   },
   "site": {
     "modules_documented": 23,
-    "objects_documented": 96
+    "objects_documented": 103
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.40",
-    "relation": "ahead",
+    "latest": "0.0.42",
+    "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/reci && cd reci\ngit checkout 5074abb6df0812cbed5f963c02227eb4349dd948\npip install \"epythet==0.2.31\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/reci && cd reci\ngit checkout 9f0a89b7d3ccd354b0795bc51985542b96c8e81a\npip install \"epythet==0.2.36\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
-    "aligned": false,
-    "notes": [
-      "The documented version (0.0.41) is ahead of the latest release on PyPI (0.0.40): these docs describe unreleased code."
-    ]
+    "aligned": true,
+    "notes": []
   }
 }

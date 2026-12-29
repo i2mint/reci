@@ -8,12 +8,15 @@ reci.action\_spec
 
    .. autosummary::
    
+      action_cache_dir
+      action_kind
       action_local_name
       action_spec_from_declaration
       action_spec_from_ref
       fetch_action_yml
       normalize_name
       parse_action_spec
+      read_local_action_yml
    
    .. rubric:: Classes
 

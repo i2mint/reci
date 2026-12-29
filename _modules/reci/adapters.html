@@ -207,21 +207,49 @@
 <div class="viewcode-block" id="detect_adapter">
 <a class="viewcode-back" href="../../_autosummary/reci.adapters.html#reci.adapters.detect_adapter">[docs]</a>
 </span><span id="line-32"><span class="k">def</span><span class="w"> </span><span class="nf">detect_adapter</span><span class="p">(</span><span class="n">project_root</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigAdapter</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-33"><span class="w">    </span><span class="sd">"""Auto-detect the config adapter from project files."""</span>
-</span><span id="line-34">    <span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">project_root</span><span class="p">)</span>
-</span><span id="line-35">    <span class="k">if</span> <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"pyproject.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-</span><span id="line-36">        <span class="kn">from</span><span class="w"> </span><span class="nn">reci.adapters.pyproject</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyprojectTomlAdapter</span>
-</span><span id="line-37">
-</span><span id="line-38">        <span class="k">return</span> <span class="n">PyprojectTomlAdapter</span><span class="p">()</span>
-</span><span id="line-39">    <span class="k">if</span> <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"package.json"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-</span><span id="line-40">        <span class="kn">from</span><span class="w"> </span><span class="nn">reci.adapters.package_json</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageJsonAdapter</span>
-</span><span id="line-41">
-</span><span id="line-42">        <span class="k">return</span> <span class="n">PackageJsonAdapter</span><span class="p">()</span>
-</span><span id="line-43">    <span class="k">if</span> <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">".ci.yml"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-</span><span id="line-44">        <span class="kn">from</span><span class="w"> </span><span class="nn">reci.adapters.yaml_adapter</span><span class="w"> </span><span class="kn">import</span> <span class="n">YamlAdapter</span>
+</span><span id="line-33"><span class="w">    </span><span class="sd">"""Auto-detect the config adapter from project files.</span>
+</span><span id="line-34">
+</span><span id="line-35"><span class="sd">    A ``package.json`` without a ``"ci"`` mapping comes after ``.ci.yml``; one that cannot be</span>
+</span><span id="line-36"><span class="sd">    read, or whose ``"ci"`` holds something that is no mapping, is not reci's and is passed over; so is a</span>
+</span><span id="line-37"><span class="sd">    ``.ci.yml`` that holds a list or a text.</span>
+</span><span id="line-38"><span class="sd">    """</span>
+</span><span id="line-39">    <span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">project_root</span><span class="p">)</span>
+</span><span id="line-40">    <span class="k">if</span> <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"pyproject.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span><span id="line-41">        <span class="kn">from</span><span class="w"> </span><span class="nn">reci.adapters.pyproject</span><span class="w"> </span><span class="kn">import</span> <span class="n">PyprojectTomlAdapter</span>
+</span><span id="line-42">
+</span><span id="line-43">        <span class="k">return</span> <span class="n">PyprojectTomlAdapter</span><span class="p">()</span>
+</span><span id="line-44">    <span class="kn">from</span><span class="w"> </span><span class="nn">reci.adapters.package_json</span><span class="w"> </span><span class="kn">import</span> <span class="n">PackageJsonAdapter</span>
 </span><span id="line-45">
-</span><span id="line-46">        <span class="k">return</span> <span class="n">YamlAdapter</span><span class="p">()</span>
-</span><span id="line-47">    <span class="k">return</span> <span class="kc">None</span></div>
+</span><span id="line-46">    <span class="n">package_json</span> <span class="o">=</span> <span class="n">PackageJsonAdapter</span><span class="p">()</span>
+</span><span id="line-47">    <span class="k">try</span><span class="p">:</span>
+</span><span id="line-48">        <span class="n">ci</span> <span class="o">=</span> <span class="n">package_json</span><span class="o">.</span><span class="n">read_ci</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"package.json"</span><span class="p">))</span>
+</span><span id="line-49">    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+</span><span id="line-50">        <span class="n">package_json</span> <span class="o">=</span> <span class="n">ci</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="line-51">    <span class="k">if</span> <span class="n">ci</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-52">        <span class="k">return</span> <span class="n">package_json</span>
+</span><span id="line-53">    <span class="k">if</span> <span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">".ci.yml"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span><span id="line-54">        <span class="kn">from</span><span class="w"> </span><span class="nn">reci.adapters.yaml_adapter</span><span class="w"> </span><span class="kn">import</span> <span class="n">YamlAdapter</span>
+</span><span id="line-55">
+</span><span id="line-56">        <span class="k">if</span> <span class="n">YamlAdapter</span><span class="p">()</span><span class="o">.</span><span class="n">holds_config</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">root</span> <span class="o">/</span> <span class="s2">".ci.yml"</span><span class="p">)):</span>
+</span><span id="line-57">            <span class="k">return</span> <span class="n">YamlAdapter</span><span class="p">()</span>
+</span><span id="line-58">    <span class="k">return</span> <span class="n">package_json</span></div>
+
+</span><span id="line-59">
+</span><span id="line-60">
+<div class="viewcode-block" id="adapter_for_file">
+<a class="viewcode-back" href="../../_autosummary/reci.adapters.html#reci.adapters.adapter_for_file">[docs]</a>
+</span><span id="line-61"><span class="k">def</span><span class="w"> </span><span class="nf">adapter_for_file</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConfigAdapter</span><span class="p">:</span>
+</span><span id="line-62"><span class="w">    </span><span class="sd">"""The adapter that reads the config file ``path``, by its name.</span>
+</span><span id="line-63">
+</span><span id="line-64"><span class="sd">    &gt;&gt;&gt; type(adapter_for_file("web/package.json")).__name__</span>
+</span><span id="line-65"><span class="sd">    'PackageJsonAdapter'</span>
+</span><span id="line-66"><span class="sd">    &gt;&gt;&gt; type(adapter_for_file("ci/settings.yaml")).__name__</span>
+</span><span id="line-67"><span class="sd">    'YamlAdapter'</span>
+</span><span id="line-68"><span class="sd">    &gt;&gt;&gt; type(adapter_for_file("pyproject.toml")).__name__</span>
+</span><span id="line-69"><span class="sd">    'PyprojectTomlAdapter'</span>
+</span><span id="line-70"><span class="sd">    """</span>
+</span><span id="line-71">    <span class="n">names</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".json"</span><span class="p">:</span> <span class="s2">"package-json"</span><span class="p">,</span> <span class="s2">".yml"</span><span class="p">:</span> <span class="s2">"yaml"</span><span class="p">,</span> <span class="s2">".yaml"</span><span class="p">:</span> <span class="s2">"yaml"</span><span class="p">}</span>
+</span><span id="line-72">    <span class="k">return</span> <span class="n">get_adapter</span><span class="p">(</span><span class="n">names</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="s2">"pyproject"</span><span class="p">))</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -236,7 +264,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=20c5f126"></script>
+    <script src="../../_static/documentation_options.js?v=173d7b4c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

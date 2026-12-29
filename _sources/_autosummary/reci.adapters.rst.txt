@@ -8,6 +8,7 @@ reci.adapters
 
    .. autosummary::
    
+      adapter_for_file
       detect_adapter
       get_adapter
    

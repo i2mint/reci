@@ -4,13 +4,34 @@ Config adapter registry.
 
 ### Functions
 
-| [`detect_adapter`](#reci.adapters.detect_adapter)(project_root)   | Auto-detect the config adapter from project files.   |
-|---------------------------------------------------------------------------------|------------------------------------------------------|
-| [`get_adapter`](#reci.adapters.get_adapter)(name)              | Get a config adapter by name.                        |
+| [`adapter_for_file`](#reci.adapters.adapter_for_file)(path)       | The adapter that reads the config file `path`, by its name.   |
+|-------------------------------------------------------------------------------|---------------------------------------------------------------|
+| [`detect_adapter`](#reci.adapters.detect_adapter)(project_root) | Auto-detect the config adapter from project files.            |
+| [`get_adapter`](#reci.adapters.get_adapter)(name)            | Get a config adapter by name.                                 |
+
+### reci.adapters.adapter_for_file(path)
+
+The adapter that reads the config file `path`, by its name.
+
+```pycon
+>>> type(adapter_for_file("web/package.json")).__name__
+'PackageJsonAdapter'
+>>> type(adapter_for_file("ci/settings.yaml")).__name__
+'YamlAdapter'
+>>> type(adapter_for_file("pyproject.toml")).__name__
+'PyprojectTomlAdapter'
+```
+
+* **Return type:**
+  [`ConfigAdapter`](reci.adapters.base.html.md#reci.adapters.base.ConfigAdapter)
 
 ### reci.adapters.detect_adapter(project_root)
 
 Auto-detect the config adapter from project files.
+
+A `package.json` without a `"ci"` mapping comes after `.ci.yml`; one that cannot be
+read, or whose `"ci"` holds something that is no mapping, is not reci’s and is passed over; so is a
+`.ci.yml` that holds a list or a text.
 
 * **Return type:**
   [`ConfigAdapter`](reci.adapters.base.html.md#reci.adapters.base.ConfigAdapter) | [`None`](https://docs.python.org/3/builtins/constants.html#None)

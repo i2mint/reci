@@ -1,4 +1,4 @@
-> built 2026-12-23 17:17 UTC from 5074abb (main) · reci 0.0.41. Details: build_info.json
+> built 2026-12-29 20:37 UTC from 9f0a89b (main) · reci 0.0.42. Details: build_info.json
 
 # index.html.md
 
@@ -34,12 +34,12 @@ say what you want:
 
 ### Available skills
 
-| Skill          | What it does                                                                       |
-|----------------|------------------------------------------------------------------------------------|
-| [ci-setup]()   | Examines your project, proposes a CI plan, writes a recipe, compiles to a workflow |
-| [ci-migrate]() | Converts an existing GitHub Actions workflow into a reci recipe                    |
-| [ci-advisor]() | Interactive discussion about what CI pipeline makes sense for your project         |
-| [reci-dev]()   | Guide for contributors — architecture, adding rules, adding adapters               |
+| Skill                                      | What it does                                                                       |
+|--------------------------------------------|------------------------------------------------------------------------------------|
+| [ci-setup](reci/data/skills/ci-setup/)     | Examines your project, proposes a CI plan, writes a recipe, compiles to a workflow |
+| [ci-migrate](reci/data/skills/ci-migrate/) | Converts an existing GitHub Actions workflow into a reci recipe                    |
+| [ci-advisor](reci/data/skills/ci-advisor/) | Interactive discussion about what CI pipeline makes sense for your project         |
+| [reci-dev](reci/data/skills/reci-dev/)     | Guide for contributors — architecture, adding rules, adding adapters               |
 
 ### Using the skills
 
@@ -172,7 +172,8 @@ ESLint-style severity (`error`/`warning`/`info`) with ruff-style rule prefixes:
 | CONF008 | Config     | An `if:` that is just a boolean config value (`if: config.flag`): config values reach the workflow as strings, so it is true for `'false'` too; compare with `== 'true'`        |
 | PURE001 | Purity     | `run:` step breaks typed contract                                                                                                                                               |
 | PURE002 | Purity     | A `run:` step writes to `$GITHUB_OUTPUT` (info)                                                                                                                                 |
-| ACT002  | Action     | Referenced action not found                                                                                                                                                     |
+| ACT002  | Action     | Referenced action not found (never for a `docker://` image, which has no contract)                                                                                              |
+| ACT004  | Action     | `bind:` on a `docker://` step: an image declares no inputs to bind                                                                                                              |
 
 Planned, not implemented yet (each lands with accept and reject tests when a real workflow needs it): FLOW003 (input resolved from an action.yml default), CONF002 (optional config key missing), PURE003 (`if:` on a step, with pattern alternatives), ACT001 (`required: true` in action.yml not enforced at runtime), ACT003 (action output not declared in action.yml). The design notes behind them are in `misc/docs/ci_tool_research_report.md`.
 
@@ -186,6 +187,18 @@ Read CI config from your project file of choice:
 | `wads`         | `[tool.wads.ci]` | tomlkit              |
 | `package-json` | `"ci"` key       | json                 |
 | `yaml`         | `.ci.yml`        | ruamel.yaml          |
+
+Without `--config-adapter`, the file decides: the one `--config-path` names, else the first of `pyproject.toml`, a `package.json` with a `"ci"` mapping, `.ci.yml` and any other `package.json` (unless what they hold for reci is no mapping) in the current folder. The command says on stderr which file it read, or that there is none. `[tool.wads.ci]` is read only with `--config-adapter wads`.
+
+## Where actions are read from
+
+| `uses:`               | Contract read from                                                                                                             |
+|-----------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| `owner/repo/path@ref` | GitHub. A private repository needs a token in `GH_TOKEN` or `GITHUB_TOKEN`, sent only when the file cannot be read without one |
+| `./path`              | `action.yml` on disk, in the repository that holds the workflow (`validate`: the recipe)                                       |
+| `docker://image`      | none: an image declares no inputs or outputs                                                                                   |
+
+Fetched files are kept in `~/.cache/reci/actions` (`$XDG_CACHE_HOME`, or `%LOCALAPPDATA%` on Windows). An action pinned to a full commit SHA is fetched once. A tag or a branch is fetched at each run, and its last copy serves, with a warning, when GitHub cannot be reached.
 
 ## The recipe format
 
@@ -258,15 +271,27 @@ An [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionS
 Action so that downstream modules (graph, compiler, validation) can reason
 about data flow without fetching YAML at every step.
 
+Where the metadata comes from depends on the `uses:` value ([`action_kind()`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_kind)):
+
+- `./path`, an action kept in the same repository, is read from disk;
+- `owner/repo/path@ref` is fetched from GitHub, anonymously first, then with the token
+  in `GH_TOKEN` or `GITHUB_TOKEN` if there is one (an action in a private repository).
+  What was fetched is kept ([`action_cache_dir()`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_cache_dir)): a full commit SHA never changes and
+  is not fetched again, a branch or tag is read from there only when GitHub is not reached;
+- `docker://image` has no metadata, so no contract.
+
 ### Functions
 
-| [`action_local_name`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_local_name)(ref)                       | Extract the last path segment of an action ref, normalized.                                                        |
-|-----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|
-| [`action_spec_from_declaration`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_spec_from_declaration)(ref, \*[, ...]) | Build an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec) from inline recipe declarations.              |
-| [`action_spec_from_ref`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_spec_from_ref)(ref)                    | Fetch action.yml from GitHub and return an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec).            |
-| [`fetch_action_yml`](_autosummary/reci.action_spec.html.md#reci.action_spec.fetch_action_yml)(ref)                        | Fetch and parse an `action.yml` from GitHub.                                                                       |
-| [`normalize_name`](_autosummary/reci.action_spec.html.md#reci.action_spec.normalize_name)(name)                         | Canonical form: lowercase, hyphens/spaces → underscores.                                                           |
-| [`parse_action_spec`](_autosummary/reci.action_spec.html.md#reci.action_spec.parse_action_spec)(ref, \*, action_yml_data)  | Build an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec) from a ref string and parsed action.yml data. |
+| [`action_cache_dir`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_cache_dir)()                           | The folder that keeps fetched action files: `reci/actions` in the user's cache.                                                                                                      |
+|-----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`action_kind`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_kind)(ref)                             | Where a `uses:` value points: `"local"`, `"docker"` or `"github"`.                                                                                                                   |
+| [`action_local_name`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_local_name)(ref)                       | Extract the last path segment of an action ref, normalized; for a local action or an image, with what a step id cannot hold replaced (GitHub takes letters, digits, `_` and `-`).    |
+| [`action_spec_from_declaration`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_spec_from_declaration)(ref, \*[, ...]) | Build an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec) from inline recipe declarations.                                                                                |
+| [`action_spec_from_ref`](_autosummary/reci.action_spec.html.md#reci.action_spec.action_spec_from_ref)(ref, \*[, root])        | The [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec) of a `uses:` value: fetched from GitHub, or read from the repository at `root` when it is a local action (`./path`). |
+| [`fetch_action_yml`](_autosummary/reci.action_spec.html.md#reci.action_spec.fetch_action_yml)(ref)                        | Fetch and parse an `action.yml` (or `action.yaml`) from GitHub.                                                                                                                      |
+| [`normalize_name`](_autosummary/reci.action_spec.html.md#reci.action_spec.normalize_name)(name)                         | Canonical form: lowercase, hyphens/spaces → underscores.                                                                                                                             |
+| [`parse_action_spec`](_autosummary/reci.action_spec.html.md#reci.action_spec.parse_action_spec)(ref, \*, action_yml_data)  | Build an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec) from a ref string and parsed action.yml data.                                                                   |
+| [`read_local_action_yml`](_autosummary/reci.action_spec.html.md#reci.action_spec.read_local_action_yml)(ref, \*[, root])       | Read the metadata of `./path`, an action kept in the repository at `root`.                                                                                                           |
 
 ### Classes
 
@@ -323,15 +348,40 @@ One declared output of a GitHub Action (see [`InputSpec`](_autosummary/reci.acti
 
 The spelling to write into a workflow.
 
+### reci.action_spec.action_cache_dir()
+
+The folder that keeps fetched action files: `reci/actions` in the user’s cache.
+
+* **Return type:**
+  [`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)
+
+### reci.action_spec.action_kind(ref)
+
+Where a `uses:` value points: `"local"`, `"docker"` or `"github"`.
+
+```pycon
+>>> action_kind("./.github/actions/build"), action_kind("docker://alpine:3.20")
+('local', 'docker')
+>>> action_kind("actions/checkout@v4")
+'github'
+```
+
+* **Return type:**
+  [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
+
 ### reci.action_spec.action_local_name(ref)
 
-Extract the last path segment of an action ref, normalized.
+Extract the last path segment of an action ref, normalized; for a local action or an
+image, with what a step id cannot hold replaced (GitHub takes letters, digits, `_`
+and `-`).
 
 ```pycon
 >>> action_local_name('i2mint/wads/actions/run-tests@master')
 'run_tests'
 >>> action_local_name('actions/checkout@v4')
 'checkout'
+>>> action_local_name('./tools/run-it/'), action_local_name('docker://alpine:3.20')
+('run_it', 'alpine_3_20')
 ```
 
 * **Return type:**
@@ -347,18 +397,20 @@ step or overrides the fetched metadata.
 * **Return type:**
   [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec)
 
-### reci.action_spec.action_spec_from_ref(ref)
+### reci.action_spec.action_spec_from_ref(ref, `*`, root='.')
 
-Fetch action.yml from GitHub and return an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec).
+The [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec) of a `uses:` value: fetched from GitHub, or read from the
+repository at `root` when it is a local action (`./path`).
 
 * **Return type:**
   [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec)
 
 ### reci.action_spec.fetch_action_yml(ref)
 
-Fetch and parse an `action.yml` from GitHub.
+Fetch and parse an `action.yml` (or `action.yaml`) from GitHub.
 
-Tries the raw URL first, then a fallback with `action.yaml`.
+A ref that names a full commit SHA is read from the cache when it is there; any other
+only when GitHub cannot be reached, with a warning in the log.
 
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
@@ -384,6 +436,13 @@ Build an [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.A
 * **Return type:**
   [`ActionSpec`](_autosummary/reci.action_spec.html.md#reci.action_spec.ActionSpec)
 
+### reci.action_spec.read_local_action_yml(ref, `*`, root='.')
+
+Read the metadata of `./path`, an action kept in the repository at `root`.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)
+
 
 # _autosummary/reci.adapters.html.md
 
@@ -393,13 +452,34 @@ Config adapter registry.
 
 ### Functions
 
-| [`detect_adapter`](_autosummary/reci.adapters.html.md#reci.adapters.detect_adapter)(project_root)   | Auto-detect the config adapter from project files.   |
-|---------------------------------------------------------------------------------|------------------------------------------------------|
-| [`get_adapter`](_autosummary/reci.adapters.html.md#reci.adapters.get_adapter)(name)              | Get a config adapter by name.                        |
+| [`adapter_for_file`](_autosummary/reci.adapters.html.md#reci.adapters.adapter_for_file)(path)       | The adapter that reads the config file `path`, by its name.   |
+|-------------------------------------------------------------------------------|---------------------------------------------------------------|
+| [`detect_adapter`](_autosummary/reci.adapters.html.md#reci.adapters.detect_adapter)(project_root) | Auto-detect the config adapter from project files.            |
+| [`get_adapter`](_autosummary/reci.adapters.html.md#reci.adapters.get_adapter)(name)            | Get a config adapter by name.                                 |
+
+### reci.adapters.adapter_for_file(path)
+
+The adapter that reads the config file `path`, by its name.
+
+```pycon
+>>> type(adapter_for_file("web/package.json")).__name__
+'PackageJsonAdapter'
+>>> type(adapter_for_file("ci/settings.yaml")).__name__
+'YamlAdapter'
+>>> type(adapter_for_file("pyproject.toml")).__name__
+'PyprojectTomlAdapter'
+```
+
+* **Return type:**
+  [`ConfigAdapter`](_autosummary/reci.adapters.base.html.md#reci.adapters.base.ConfigAdapter)
 
 ### reci.adapters.detect_adapter(project_root)
 
 Auto-detect the config adapter from project files.
+
+A `package.json` without a `"ci"` mapping comes after `.ci.yml`; one that cannot be
+read, or whose `"ci"` holds something that is no mapping, is not reci’s and is passed over; so is a
+`.ci.yml` that holds a list or a text.
 
 * **Return type:**
   [`ConfigAdapter`](_autosummary/reci.adapters.base.html.md#reci.adapters.base.ConfigAdapter) | [`None`](https://docs.python.org/3/builtins/constants.html#None)
@@ -477,6 +557,14 @@ Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Read/write CI config from `"ci"` key in package.json.
 
+#### read_ci(path)
+
+The `"ci"` mapping, None when there is none or it is empty in another way
+(`false`, `""`); `ValueError` for anything else.
+
+* **Return type:**
+  [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Any`](https://docs.python.org/3/library/typing.html#typing.Any)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
+
 
 # _autosummary/reci.adapters.pyproject.html.md
 
@@ -530,6 +618,14 @@ YamlAdapter — reads `.ci.yml` via ruamel.yaml.
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
 Read/write CI config from a `.ci.yml` file.
+
+#### holds_config(path)
+
+Whether `path` can be reci’s: False for a list or a text. A file that
+cannot be read can, and `read()` says what is wrong with it.
+
+* **Return type:**
+  [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 
 
 # _autosummary/reci.compiler.html.md
@@ -980,6 +1076,7 @@ Problems that would make the compiled workflow invalid.
   holding characters the setup job cannot export unchanged.
 * `DAG007` — a recipe job named `setup` while config is supplied: it
   would replace the generated setup job.
+* `ACT004` — `bind:` on a `docker://` step, which declares no inputs to bind.
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`RecipeProblem`](_autosummary/reci.recipe_checks.html.md#reci.recipe_checks.RecipeProblem)]
@@ -1165,7 +1262,7 @@ Run all registered rules and return a merged report.
 
 ### Modules
 
-| [`action`](_autosummary/reci.validation.rules.action.html.md#module-reci.validation.rules.action)             | Action metadata validation rules (ACT002).                      |
+| [`action`](_autosummary/reci.validation.rules.action.html.md#module-reci.validation.rules.action)             | Action metadata validation rules (ACT002, ACT004).              |
 |---------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
 | [`config_rules`](_autosummary/reci.validation.rules.config_rules.html.md#module-reci.validation.rules.config_rules) | Config validation rules (CONF001, CONF003–CONF008).             |
 | [`dag`](_autosummary/reci.validation.rules.dag.html.md#module-reci.validation.rules.dag)                   | DAG structure validation rules (DAG001, DAG002, DAG004–DAG007). |
@@ -1177,16 +1274,26 @@ Run all registered rules and return a merged report.
 
 # reci.validation.rules.action
 
-Action metadata validation rules (ACT002).
+Action metadata validation rules (ACT002, ACT004).
 
 ### Functions
 
 | [`check_action_not_found`](_autosummary/reci.validation.rules.action.html.md#reci.validation.rules.action.check_action_not_found)(graph, config)   | Referenced action has no ActionSpec (could not be fetched or parsed).   |
 |------------------------------------------------------------------------------------------|-------------------------------------------------------------------------|
+| [`check_bind_on_image`](_autosummary/reci.validation.rules.action.html.md#reci.validation.rules.action.check_bind_on_image)(graph, config)      | `bind:` on a `docker://` step, which declares no inputs to bind.        |
 
 ### reci.validation.rules.action.check_action_not_found(graph, config)
 
 Referenced action has no ActionSpec (could not be fetched or parsed).
+
+A `docker://` step never has one: an image declares no inputs or outputs.
+
+* **Return type:**
+  [`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Finding`](_autosummary/reci.validation.report.html.md#reci.validation.report.Finding)]
+
+### reci.validation.rules.action.check_bind_on_image(graph, config)
+
+`bind:` on a `docker://` step, which declares no inputs to bind.
 
 * **Return type:**
   [`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Finding`](_autosummary/reci.validation.report.html.md#reci.validation.report.Finding)]
@@ -1575,20 +1682,18 @@ This site publishes the same documentation in forms that fit an agent’s contex
 
 # About this build
 
-This documentation was built on **2026-12-23 17:17 UTC** from commit 5074abb on branch main, for **reci 0.0.41** (from pyproject.toml).
+This documentation was built on **2026-12-29 20:37 UTC** from commit 9f0a89b on branch main, for **reci 0.0.42** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.41) is ahead of the latest release on PyPI (0.0.40): these docs describe unreleased code.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 5074abb6df0812cbed5f963c02227eb4349dd948 |
+| Commit              | 9f0a89b7d3ccd354b0795bc51985542b96c8e81a |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.41                                   |
+| Tags at this commit | 0.0.42                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/reci           |
 
@@ -1597,15 +1702,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/reci                                                                   |
-| Run          | 51391879283                                                                   |
+| Run          | 52608515377                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 1cc648f8272e08eee771b447f11b8aba5a3e0df8 (in the history of the built commit) |
+| Event commit | 3bc3aac2bc85e25bf0a2183a3d48122b195940e3 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.31  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -1624,14 +1729,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.0.40, older than the documented version (0.0.41).
+Latest release: 0.0.42, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/reci && cd reci
-git checkout 5074abb6df0812cbed5f963c02227eb4349dd948
-pip install "epythet==0.2.31"
+git checkout 9f0a89b7d3ccd354b0795bc51985542b96c8e81a
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

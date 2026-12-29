@@ -1,19 +1,17 @@
 # About this build
 
-This documentation was built on **2026-12-23 17:17 UTC** from commit 5074abb on branch main, for **reci 0.0.41** (from pyproject.toml).
+This documentation was built on **2026-12-29 20:37 UTC** from commit 9f0a89b on branch main, for **reci 0.0.42** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.41) is ahead of the latest release on PyPI (0.0.40): these docs describe unreleased code.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 5074abb6df0812cbed5f963c02227eb4349dd948 |
+| Commit              | 9f0a89b7d3ccd354b0795bc51985542b96c8e81a |
 | Branch              | main                                     |
-| Tags at this commit | 0.0.41                                   |
+| Tags at this commit | 0.0.42                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/reci           |
 
@@ -22,15 +20,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/reci                                                                   |
-| Run          | 51391879283                                                                   |
+| Run          | 52608515377                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 1cc648f8272e08eee771b447f11b8aba5a3e0df8 (in the history of the built commit) |
+| Event commit | 3bc3aac2bc85e25bf0a2183a3d48122b195940e3 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.31  |
+| epythet  | 0.2.36  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -49,14 +47,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.0.40, older than the documented version (0.0.41).
+Latest release: 0.0.42, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/reci && cd reci
-git checkout 5074abb6df0812cbed5f963c02227eb4349dd948
-pip install "epythet==0.2.31"
+git checkout 9f0a89b7d3ccd354b0795bc51985542b96c8e81a
+pip install "epythet==0.2.36"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

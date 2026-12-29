@@ -114,6 +114,7 @@ Problems that would make the compiled workflow invalid.
   holding characters the setup job cannot export unchanged.
 * `DAG007` — a recipe job named `setup` while config is supplied: it
   would replace the generated setup job.
+* `ACT004` — `bind:` on a `docker://` step, which declares no inputs to bind.
 
 * **Return type:**
   [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`RecipeProblem`](#reci.recipe_checks.RecipeProblem)]

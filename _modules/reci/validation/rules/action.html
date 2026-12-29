@@ -173,32 +173,47 @@
 
     <div id="content" role="main">
       <h1>Source code for reci.validation.rules.action</h1><div class="highlight"><pre>
-<span></span><code><span id="line-1"><span class="sd">"""Action metadata validation rules (ACT002)."""</span>
+<span></span><code><span id="line-1"><span class="sd">"""Action metadata validation rules (ACT002, ACT004)."""</span>
 </span><span id="line-2">
 </span><span id="line-3"><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 </span><span id="line-4">
 </span><span id="line-5"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Iterable</span>
 </span><span id="line-6">
-</span><span id="line-7"><span class="kn">from</span><span class="w"> </span><span class="nn">reci.validation.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">Finding</span><span class="p">,</span> <span class="n">Severity</span>
-</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">reci.validation.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_rule</span>
-</span><span id="line-9">
+</span><span id="line-7"><span class="kn">from</span><span class="w"> </span><span class="nn">reci.action_spec</span><span class="w"> </span><span class="kn">import</span> <span class="n">action_kind</span>
+</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">reci.validation.report</span><span class="w"> </span><span class="kn">import</span> <span class="n">Finding</span><span class="p">,</span> <span class="n">Severity</span>
+</span><span id="line-9"><span class="kn">from</span><span class="w"> </span><span class="nn">reci.validation.rules</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_rule</span>
 </span><span id="line-10">
+</span><span id="line-11">
 <div class="viewcode-block" id="check_action_not_found">
 <a class="viewcode-back" href="../../../../_autosummary/reci.validation.rules.action.html#reci.validation.rules.action.check_action_not_found">[docs]</a>
-</span><span id="line-11"><span class="nd">@register_rule</span><span class="p">(</span><span class="s2">"ACT002"</span><span class="p">)</span>
-</span><span id="line-12"><span class="k">def</span><span class="w"> </span><span class="nf">check_action_not_found</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
-</span><span id="line-13"><span class="w">    </span><span class="sd">"""Referenced action has no ActionSpec (could not be fetched or parsed)."""</span>
-</span><span id="line-14">    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
-</span><span id="line-15">        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">ref</span> <span class="ow">and</span> <span class="n">node</span><span class="o">.</span><span class="n">action_spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-16">            <span class="k">yield</span> <span class="n">Finding</span><span class="p">(</span>
-</span><span id="line-17">                <span class="n">rule_id</span><span class="o">=</span><span class="s2">"ACT002"</span><span class="p">,</span>
-</span><span id="line-18">                <span class="n">severity</span><span class="o">=</span><span class="n">Severity</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span>
-</span><span id="line-19">                <span class="n">message</span><span class="o">=</span><span class="p">(</span>
-</span><span id="line-20">                    <span class="sa">f</span><span class="s2">"Action '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">ref</span><span class="si">}</span><span class="s2">' referenced by '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">key</span><span class="si">}</span><span class="s2">' "</span>
-</span><span id="line-21">                    <span class="sa">f</span><span class="s2">"could not be resolved. No action spec available."</span>
-</span><span id="line-22">                <span class="p">),</span>
-</span><span id="line-23">                <span class="n">location</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">key</span><span class="p">,</span>
-</span><span id="line-24">            <span class="p">)</span></div>
+</span><span id="line-12"><span class="nd">@register_rule</span><span class="p">(</span><span class="s2">"ACT002"</span><span class="p">)</span>
+</span><span id="line-13"><span class="k">def</span><span class="w"> </span><span class="nf">check_action_not_found</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
+</span><span id="line-14"><span class="w">    </span><span class="sd">"""Referenced action has no ActionSpec (could not be fetched or parsed).</span>
+</span><span id="line-15">
+</span><span id="line-16"><span class="sd">    A ``docker://`` step never has one: an image declares no inputs or outputs.</span>
+</span><span id="line-17"><span class="sd">    """</span>
+</span><span id="line-18">    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">graph</span><span class="o">.</span><span class="n">nodes</span><span class="p">():</span>
+</span><span id="line-19">        <span class="k">if</span> <span class="n">node</span><span class="o">.</span><span class="n">ref</span> <span class="ow">and</span> <span class="n">node</span><span class="o">.</span><span class="n">action_spec</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">action_kind</span><span class="p">(</span><span class="n">node</span><span class="o">.</span><span class="n">ref</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"docker"</span><span class="p">:</span>
+</span><span id="line-20">            <span class="k">yield</span> <span class="n">Finding</span><span class="p">(</span>
+</span><span id="line-21">                <span class="n">rule_id</span><span class="o">=</span><span class="s2">"ACT002"</span><span class="p">,</span>
+</span><span id="line-22">                <span class="n">severity</span><span class="o">=</span><span class="n">Severity</span><span class="o">.</span><span class="n">ERROR</span><span class="p">,</span>
+</span><span id="line-23">                <span class="n">message</span><span class="o">=</span><span class="p">(</span>
+</span><span id="line-24">                    <span class="sa">f</span><span class="s2">"Action '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">ref</span><span class="si">}</span><span class="s2">' referenced by '</span><span class="si">{</span><span class="n">node</span><span class="o">.</span><span class="n">key</span><span class="si">}</span><span class="s2">' "</span>
+</span><span id="line-25">                    <span class="sa">f</span><span class="s2">"could not be resolved. No action spec available."</span>
+</span><span id="line-26">                <span class="p">),</span>
+</span><span id="line-27">                <span class="n">location</span><span class="o">=</span><span class="n">node</span><span class="o">.</span><span class="n">key</span><span class="p">,</span>
+</span><span id="line-28">            <span class="p">)</span></div>
+
+</span><span id="line-29">
+</span><span id="line-30">
+<div class="viewcode-block" id="check_bind_on_image">
+<a class="viewcode-back" href="../../../../_autosummary/reci.validation.rules.action.html#reci.validation.rules.action.check_bind_on_image">[docs]</a>
+</span><span id="line-31"><span class="nd">@register_rule</span><span class="p">(</span><span class="s2">"ACT004"</span><span class="p">)</span>
+</span><span id="line-32"><span class="k">def</span><span class="w"> </span><span class="nf">check_bind_on_image</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Finding</span><span class="p">]:</span>
+</span><span id="line-33"><span class="w">    </span><span class="sd">"""``bind:`` on a ``docker://`` step, which declares no inputs to bind."""</span>
+</span><span id="line-34">    <span class="kn">from</span><span class="w"> </span><span class="nn">reci.validation.rules.dag</span><span class="w"> </span><span class="kn">import</span> <span class="n">_recipe_problems</span>
+</span><span id="line-35">
+</span><span id="line-36">    <span class="k">yield from</span> <span class="n">_recipe_problems</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">config</span><span class="p">,</span> <span class="s2">"ACT004"</span><span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -213,7 +228,7 @@
 </footer>
     </div>
     
-    <script src="../../../../_static/documentation_options.js?v=20c5f126"></script>
+    <script src="../../../../_static/documentation_options.js?v=173d7b4c"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
