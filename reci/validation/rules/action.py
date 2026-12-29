@@ -4,15 +4,19 @@ from __future__ import annotations
 
 from typing import Any, Iterable
 
+from reci.action_spec import action_kind
 from reci.validation.report import Finding, Severity
 from reci.validation.rules import register_rule
 
 
 @register_rule("ACT002")
 def check_action_not_found(graph, config: dict[str, Any]) -> Iterable[Finding]:
-    """Referenced action has no ActionSpec (could not be fetched or parsed)."""
+    """Referenced action has no ActionSpec (could not be fetched or parsed).
+
+    A ``docker://`` step never has one: an image declares no inputs or outputs.
+    """
     for node in graph.nodes():
-        if node.ref and node.action_spec is None:
+        if node.ref and node.action_spec is None and action_kind(node.ref) != "docker":
             yield Finding(
                 rule_id="ACT002",
                 severity=Severity.ERROR,

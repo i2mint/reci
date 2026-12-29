@@ -44,3 +44,11 @@ def pipeline_specs() -> dict[str, ActionSpec]:
             },
         ),
     }
+
+
+@pytest.fixture(autouse=True)
+def no_token_and_a_cache_of_its_own(monkeypatch, tmp_path_factory):
+    """No test sends a real token, or reads or writes the user's cache."""
+    monkeypatch.delenv("GH_TOKEN", raising=False)
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path_factory.mktemp("cache")))
