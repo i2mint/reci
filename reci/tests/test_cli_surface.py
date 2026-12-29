@@ -121,7 +121,7 @@ def test_each_subcommand_keeps_its_recorded_usage_line(parser, command, usage):
 def test_defaults_match_the_function_signatures(parser):
     namespace = parser.parse_args(["validate"])
     assert namespace.recipe == "recipe.yml"
-    assert namespace.config_adapter == "pyproject"
+    assert namespace.config_adapter is None  # chosen by the files of the project
     assert namespace.config_path is None
     assert namespace.format == "cli"
     assert namespace.max_warnings == -1

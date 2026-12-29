@@ -15,6 +15,7 @@ from typing import Any
 
 from ruamel.yaml.comments import TaggedScalar
 
+from reci.action_spec import action_kind
 from reci.recipe import Recipe
 from reci.yaml_gen import scalar_source_text
 
@@ -401,6 +402,7 @@ def find_recipe_problems(
       holding characters the setup job cannot export unchanged.
     * ``DAG007`` — a recipe job named ``setup`` while config is supplied: it
       would replace the generated setup job.
+    * ``ACT004`` — ``bind:`` on a ``docker://`` step, which declares no inputs to bind.
     """
     config = config or {}
     problems: list[RecipeProblem] = []
@@ -450,6 +452,19 @@ def find_recipe_problems(
                     )
                 )
                 break
+
+    for job_id, job in recipe.jobs.items():
+        for step in job.steps:
+            if step.uses and step.bind and action_kind(step.uses) == "docker":
+                problems.append(
+                    RecipeProblem(
+                        "ACT004",
+                        f"'{job_id}.{step.id}' runs the image '{step.uses}', which declares "
+                        "no inputs, so 'bind:' does nothing. Pass a value with 'with:' "
+                        "instead, such as args: ${{ steps.<id>.outputs.<name> }}",
+                        f"{job_id}.{step.id}",
+                    )
+                )
 
     known = set(recipe.jobs) | ({SETUP_JOB_ID} if config else set())
     for job_id, job in recipe.jobs.items():
