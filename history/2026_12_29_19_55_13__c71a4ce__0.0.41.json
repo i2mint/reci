@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 0.8258016109466553,
+  "commit_message": "Read local, container and private actions; keep fetched ones; say which config file is used\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "c71a4ced859c70305bd97e3cd176964e3aefe708",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 166,
+      "comment_lines_ratio": 0.040458201316110165,
+      "docs_lines": 516,
+      "empty_lines": 747,
+      "empty_lines_ratio": 0.18206190592249574,
+      "files_analyzed": 25,
+      "function_lines": 3008,
+      "function_lines_ratio": 0.7331221057762612,
+      "mean_lines_per_function": 16.52747252747253,
+      "num_classes": 21,
+      "num_functions": 182,
+      "pypi_version": "0.0.41",
+      "total_lines": 4103
+    },
+    "wily": {
+      "cyclomatic_avg": 3.4389312977099236,
+      "files_analyzed": 44,
+      "maintainability_index": 60.46932160185036,
+      "total_loc": 8448
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T17:18:40Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/reci/actions/runs/51392383626",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-29T19:55:12.297407Z",
+  "workflow_status": {}
+}

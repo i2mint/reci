@@ -1,8 +1,10 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-29T19:55:06.770561Z
-commit_sha,7c0c8681cdea34422b9d15dd079c753840b5da86
-commit_message,Merge c71a4ced859c70305bd97e3cd176964e3aefe708 into 5074abb6df0812cbed5f963c02227eb4349dd948
+timestamp,2026-12-29T19:55:12.297407Z
+commit_sha,c71a4ced859c70305bd97e3cd176964e3aefe708
+commit_message,"Read local, container and private actions; keep fetched ones; say which config file is used
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,182
 metrics.umpyre_stats.num_classes,21
@@ -31,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.0593948364257812
+collection_duration_seconds,0.8258016109466553
